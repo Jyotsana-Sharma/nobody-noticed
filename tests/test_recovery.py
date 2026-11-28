@@ -42,6 +42,7 @@ def test_group_disparity_recovered_by_gee() -> None:
     assert gee.ok and gee.n_clusters == 200
     inter = gee.table[gee.table["term"].str.contains(":")]
     assert float(inter["coef"].iloc[0]) > 0  # race x gender interaction carries the effect
+    assert gee.joint_group_df == 3 and gee.joint_group_p < 0.01  # H3 primary test
 
 
 def test_gee_degenerate_outcome_reports_instead_of_crashing(fake_panel: Panel) -> None:

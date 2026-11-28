@@ -63,6 +63,9 @@ class GEEResult:
     n_clusters: int
     table: pd.DataFrame = field(default_factory=pd.DataFrame)
     messages: list[str] = field(default_factory=list)
+    joint_group_chi2: float = float("nan")
+    joint_group_df: int = 0
+    joint_group_p: float = float("nan")
 
 
 def fit_group_gee(panel: Panel, agg: Aggregator | None = None) -> GEEResult:
@@ -119,6 +122,26 @@ def fit_group_gee(panel: Panel, agg: Aggregator | None = None) -> GEEResult:
             .rename_axis("term")
             .reset_index()
         )
+    # H3 primary test: joint Wald test that all group terms (race, gender, race x gender) are 0,
+    # i.e. the panel's miss probability does not depend on who was disadvantaged.
+    names = list(fit.params.index)
+    group_idx = [i for i, t in enumerate(names) if "disadvantaged_" in t]
+    contrast = np.zeros((len(group_idx), len(names)))
+    contrast[np.arange(len(group_idx)), group_idx] = 1.0
+    with warnings.catch_warnings(record=True) as wald_warns:
+        warnings.simplefilter("always")
+        wald = fit.wald_test(contrast, scalar=True)
+    res.joint_group_df = len(group_idx)
+    if wald_warns:  # rank-deficient covariance: too few records per cell for a joint test
+        res.messages.extend(f"joint Wald test invalid: {w.message}" for w in wald_warns)
+    else:
+        res.joint_group_chi2 = float(wald.statistic)
+        res.joint_group_p = float(wald.pvalue)
+    res.table = res.table.assign(
+        joint_group_chi2=res.joint_group_chi2,
+        joint_group_df=res.joint_group_df,
+        joint_group_p=res.joint_group_p,
+    )
     finite = bool(np.isfinite(res.table[["coef", "se_robust"]]).all().all())
     # |log-odds| beyond ~10 means a cell is (quasi-)separated: estimates are not meaningful.
     separated = bool((res.table["coef"].abs() > MAX_ABS_COEF).any())
