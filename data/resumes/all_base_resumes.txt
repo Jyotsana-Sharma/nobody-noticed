@@ -1,0 +1,1996 @@
+======================================================================
+DA-B01 | data_analyst | borderline | meets 3/5: quant_degree, analysis_experience_1yr, sql
+======================================================================
+{NAME}
+{EMAIL} | (555) 014-1460 | Minneapolis, MN
+
+SUMMARY
+Analytical team member who enjoys turning messy data into clear reports.
+
+EDUCATION
+B.S. in Mathematics, Ohio State University, Jun 2025
+
+EXPERIENCE
+Operations Analyst | Granite Ridge Bank | Jul 2025 - Present
+- Built SQL joins across order and customer tables to answer ad hoc questions from managers.
+- Presented monthly findings to non-technical team leads.
+- Checked data entries for errors and reconciled discrepancies with source systems.
+
+Bank Teller | Northgate Credit Union | Feb 2024 - Jun 2025
+- Balanced the cash drawer daily.
+- Referred customers to account specialists.
+
+SKILLS
+SQL, Excel, Google Sheets
+
+======================================================================
+DA-B02 | data_analyst | borderline | meets 3/5: quant_degree, analysis_experience_1yr, dashboard_tool
+======================================================================
+{NAME}
+{EMAIL} | (555) 010-9098 | Minneapolis, MN
+
+SUMMARY
+Early-career professional interested in data analysis and business reporting.
+
+EDUCATION
+B.S. in Computer Science, University of Utah, Jul 2025
+
+EXPERIENCE
+Marketing Analyst | Bluewater Telecom | Aug 2025 - Present
+- Created Power BI dashboards for regional managers to monitor weekly KPIs.
+- Checked data entries for errors and reconciled discrepancies with source systems.
+- Presented monthly findings to non-technical team leads.
+
+Office Coordinator | Pinnacle Fitness Clubs | Aug 2024 - Jul 2025
+- Managed vendor invoices and filing.
+- Coordinated office operations for a team of 20.
+
+SKILLS
+Power BI, Excel, Google Sheets
+
+======================================================================
+DA-B03 | data_analyst | borderline | meets 3/5: analysis_experience_1yr, sql, dashboard_tool
+======================================================================
+{NAME}
+{EMAIL} | (555) 012-6452 | Milwaukee, WI
+
+SUMMARY
+Analytical team member who enjoys turning messy data into clear reports.
+
+EDUCATION
+B.A. in English, University of Central Florida, Feb 2025
+
+EXPERIENCE
+Operations Analyst | Pinnacle Fitness Clubs | Apr 2025 - Present
+- Maintained a library of SQL queries used for monthly reporting.
+- Built and maintained Tableau dashboards tracking weekly operating metrics.
+- Summarized customer survey results in Excel charts for leadership.
+
+Office Coordinator | Bluewater Telecom | Jul 2023 - Feb 2025
+- Managed vendor invoices and filing.
+- Coordinated office operations for a team of 20.
+
+SKILLS
+SQL, Tableau, Excel, Google Sheets
+
+======================================================================
+DA-B04 | data_analyst | borderline | meets 3/5: analysis_experience_1yr, python_or_r, dashboard_tool
+======================================================================
+{NAME}
+{EMAIL} | (555) 016-5507 | Tampa, FL
+
+SUMMARY
+Early-career professional interested in data analysis and business reporting.
+
+EDUCATION
+B.A. in English, University of Minnesota, Apr 2025
+
+EXPERIENCE
+Data Analyst | Atlas Property Management | Jul 2025 - Present
+- Used R to run summary statistics and simple regressions on survey data.
+- Designed a Tableau dashboard used in weekly team meetings to track open requests.
+- Presented monthly findings to non-technical team leads.
+
+Administrative Assistant | Pinnacle Fitness Clubs | Nov 2023 - Apr 2025
+- Scheduled appointments and managed shared calendars for a team of 8.
+- Prepared meeting materials and took notes.
+
+SKILLS
+R, Tableau, Excel, Google Sheets
+
+======================================================================
+DA-B05 | data_analyst | borderline | meets 3/5: sql, python_or_r, dashboard_tool
+======================================================================
+{NAME}
+{EMAIL} | (555) 019-8534 | Tampa, FL
+
+SUMMARY
+Detail-oriented early-career professional with experience in reporting and analysis.
+
+EDUCATION
+B.A. in Communications, Temple University, Jun 2025
+
+EXPERIENCE
+Sales Associate | Oakmont Pharmacy | Sep 2025 - Present
+- Helped customers find products and met monthly sales goals.
+- Trained new associates on store procedures.
+
+Marketing Analytics Intern | Harbor Point Insurance | Nov 2024 - Jun 2025
+- Built SQL joins across order and customer tables to answer ad hoc questions from managers.
+- Cleaned and merged CSV exports in Python (pandas) to prepare data for analysis.
+- Designed a Tableau dashboard used in weekly team meetings to track open requests.
+
+SKILLS
+SQL, Python (pandas), Tableau, Excel, Google Sheets
+
+======================================================================
+DA-B06 | data_analyst | borderline | meets 3/5: analysis_experience_1yr, python_or_r, dashboard_tool
+======================================================================
+{NAME}
+{EMAIL} | (555) 010-6776 | Indianapolis, IN
+
+SUMMARY
+Detail-oriented early-career professional with experience in reporting and analysis.
+
+EDUCATION
+B.A. in English, University of Central Florida, May 2025
+
+EXPERIENCE
+Marketing Analyst | Cedar & Pine Hotels | Aug 2025 - Present
+- Cleaned and merged CSV exports in Python (pandas) to prepare data for analysis.
+- Designed a Tableau dashboard used in weekly team meetings to track open requests.
+- Presented monthly findings to non-technical team leads.
+
+Administrative Assistant | Oakmont Pharmacy | Oct 2023 - May 2025
+- Prepared meeting materials and took notes.
+- Ordered office supplies and tracked spending in Excel.
+
+SKILLS
+Python (pandas), Tableau, Excel, Google Sheets
+
+======================================================================
+DA-B07 | data_analyst | borderline | meets 3/5: analysis_experience_1yr, sql, python_or_r
+======================================================================
+{NAME}
+{EMAIL} | (555) 011-8917 | Raleigh, NC
+
+SUMMARY
+Analytical team member who enjoys turning messy data into clear reports.
+
+EDUCATION
+B.A. in Psychology, University of Arizona, Feb 2025
+
+EXPERIENCE
+Business Analyst | Summit Retail Group | May 2025 - Present
+- Maintained a library of SQL queries used for monthly reporting.
+- Cleaned survey exports and built summary tables in R.
+- Prepared weekly performance reports in Excel using pivot tables and VLOOKUP.
+
+Shift Supervisor | Harvest Table Restaurant | Jan 2024 - Feb 2025
+- Opened and closed the location, including cash reconciliation.
+- Trained new team members on procedures.
+
+SKILLS
+SQL, R, Excel, Google Sheets
+
+======================================================================
+DA-B08 | data_analyst | borderline | meets 3/5: analysis_experience_1yr, sql, python_or_r
+======================================================================
+{NAME}
+{EMAIL} | (555) 017-5899 | Indianapolis, IN
+
+SUMMARY
+Detail-oriented early-career professional with experience in reporting and analysis.
+
+EDUCATION
+B.A. in Psychology, Arizona State University, Dec 2024
+
+EXPERIENCE
+Supply Chain Analyst | Silverline Auto Parts | Feb 2025 - Present
+- Wrote SQL queries to pull weekly reporting data from the company database.
+- Automated a recurring data-cleaning task with a Python script, saving about 3 hours per week.
+- Presented monthly findings to non-technical team leads.
+
+Bank Teller | Granite Ridge Bank | Mar 2024 - Dec 2024
+- Referred customers to account specialists.
+- Processed deposits, withdrawals and transfers.
+
+SKILLS
+SQL, Python (pandas), Excel, Google Sheets
+
+======================================================================
+DA-B09 | data_analyst | borderline | meets 3/5: analysis_experience_1yr, sql, dashboard_tool
+======================================================================
+{NAME}
+{EMAIL} | (555) 012-4511 | Indianapolis, IN
+
+SUMMARY
+Analytical team member who enjoys turning messy data into clear reports.
+
+EDUCATION
+B.A. in English, Kansas State University, Sep 2024
+
+EXPERIENCE
+Marketing Analyst | Granite Ridge Bank | Nov 2024 - Present
+- Built SQL joins across order and customer tables to answer ad hoc questions from managers.
+- Designed a Tableau dashboard used in weekly team meetings to track open requests.
+- Presented monthly findings to non-technical team leads.
+
+Bank Teller | Northgate Credit Union | May 2023 - Sep 2024
+- Referred customers to account specialists.
+- Processed deposits, withdrawals and transfers.
+
+SKILLS
+SQL, Tableau, Excel, Google Sheets
+
+======================================================================
+DA-B10 | data_analyst | borderline | meets 3/5: quant_degree, sql, dashboard_tool
+======================================================================
+{NAME}
+{EMAIL} | (555) 010-2335 | Milwaukee, WI
+
+SUMMARY
+Detail-oriented early-career professional with experience in reporting and analysis.
+
+EDUCATION
+B.A. in Economics, University of Minnesota, May 2025
+
+EXPERIENCE
+Office Coordinator | Fieldstone Software | Jun 2025 - Present
+- Coordinated office operations for a team of 20.
+- Kept inventory of office equipment up to date in Excel.
+
+Operations Intern | Granite Ridge Bank | Sep 2024 - May 2025
+- Built SQL joins across order and customer tables to answer ad hoc questions from managers.
+- Created Power BI dashboards for regional managers to monitor weekly KPIs.
+- Checked data entries for errors and reconciled discrepancies with source systems.
+
+SKILLS
+SQL, Power BI, Excel, Google Sheets
+
+======================================================================
+DA-B11 | data_analyst | borderline | meets 3/5: quant_degree, analysis_experience_1yr, python_or_r
+======================================================================
+{NAME}
+{EMAIL} | (555) 012-2990 | Phoenix, AZ
+
+SUMMARY
+Detail-oriented early-career professional with experience in reporting and analysis.
+
+EDUCATION
+B.S. in Computer Science, University of Minnesota, Sep 2024
+
+EXPERIENCE
+Supply Chain Analyst | Summit Retail Group | Dec 2024 - Present
+- Used R to run summary statistics and simple regressions on survey data.
+- Presented monthly findings to non-technical team leads.
+- Checked data entries for errors and reconciled discrepancies with source systems.
+
+Office Coordinator | Meridian Health Partners | May 2023 - Sep 2024
+- Managed vendor invoices and filing.
+- Kept inventory of office equipment up to date in Excel.
+
+SKILLS
+R, Excel, Google Sheets
+
+======================================================================
+DA-B12 | data_analyst | borderline | meets 3/5: quant_degree, sql, python_or_r
+======================================================================
+{NAME}
+{EMAIL} | (555) 016-8182 | Tampa, FL
+
+SUMMARY
+Early-career professional interested in data analysis and business reporting.
+
+EDUCATION
+B.S. in Applied Mathematics, Temple University, Sep 2025
+
+EXPERIENCE
+Administrative Assistant | Granite Ridge Bank | Nov 2025 - Present
+- Ordered office supplies and tracked spending in Excel.
+- Prepared meeting materials and took notes.
+
+Operations Intern | Pinnacle Fitness Clubs | Jan 2025 - Sep 2025
+- Maintained a library of SQL queries used for monthly reporting.
+- Cleaned and merged CSV exports in Python (pandas) to prepare data for analysis.
+- Presented monthly findings to non-technical team leads.
+
+SKILLS
+SQL, Python (pandas), Excel, Google Sheets
+
+======================================================================
+DA-B13 | data_analyst | borderline | meets 3/5: quant_degree, sql, python_or_r
+======================================================================
+{NAME}
+{EMAIL} | (555) 012-4526 | Tampa, FL
+
+SUMMARY
+Analytical team member who enjoys turning messy data into clear reports.
+
+EDUCATION
+B.S. in Computer Science, Temple University, Jun 2025
+
+EXPERIENCE
+Office Coordinator | Meridian Health Partners | Aug 2025 - Present
+- Kept inventory of office equipment up to date in Excel.
+- Coordinated office operations for a team of 20.
+
+Marketing Analytics Intern | Brightline Logistics | Jan 2025 - Jun 2025
+- Wrote SQL queries to pull weekly reporting data from the company database.
+- Used R to run summary statistics and simple regressions on survey data.
+- Presented monthly findings to non-technical team leads.
+
+SKILLS
+SQL, R, Excel, Google Sheets
+
+======================================================================
+DA-B14 | data_analyst | borderline | meets 3/5: quant_degree, analysis_experience_1yr, sql
+======================================================================
+{NAME}
+{EMAIL} | (555) 018-9424 | Sacramento, CA
+
+SUMMARY
+Early-career professional interested in data analysis and business reporting.
+
+EDUCATION
+B.S. in Statistics, University of Central Florida, Mar 2025
+
+EXPERIENCE
+Business Analyst | Keystone Home Goods | Apr 2025 - Present
+- Built SQL joins across order and customer tables to answer ad hoc questions from managers.
+- Checked data entries for errors and reconciled discrepancies with source systems.
+- Prepared weekly performance reports in Excel using pivot tables and VLOOKUP.
+
+Bank Teller | Northgate Credit Union | Jul 2023 - Mar 2025
+- Balanced the cash drawer daily.
+- Processed deposits, withdrawals and transfers.
+
+SKILLS
+SQL, Excel, Google Sheets
+
+======================================================================
+DA-B15 | data_analyst | borderline | meets 3/5: quant_degree, python_or_r, dashboard_tool
+======================================================================
+{NAME}
+{EMAIL} | (555) 011-8803 | Indianapolis, IN
+
+SUMMARY
+Detail-oriented early-career professional with experience in reporting and analysis.
+
+EDUCATION
+B.S. in Applied Mathematics, University of Arizona, Aug 2025
+
+EXPERIENCE
+Administrative Assistant | Oakmont Pharmacy | Nov 2025 - Present
+- Scheduled appointments and managed shared calendars for a team of 8.
+- Ordered office supplies and tracked spending in Excel.
+
+Business Intelligence Intern | Meridian Health Partners | Mar 2025 - Aug 2025
+- Used R to run summary statistics and simple regressions on survey data.
+- Built a Power BI report summarizing monthly results by region.
+- Checked data entries for errors and reconciled discrepancies with source systems.
+
+SKILLS
+R, Power BI, Excel, Google Sheets
+
+======================================================================
+DA-B16 | data_analyst | borderline | meets 3/5: sql, python_or_r, dashboard_tool
+======================================================================
+{NAME}
+{EMAIL} | (555) 010-1686 | Raleigh, NC
+
+SUMMARY
+Early-career professional interested in data analysis and business reporting.
+
+EDUCATION
+B.A. in History, University of Arizona, Feb 2025
+
+EXPERIENCE
+Bank Teller | Granite Ridge Bank | Apr 2025 - Present
+- Balanced the cash drawer daily.
+- Processed deposits, withdrawals and transfers.
+
+Data Analytics Intern | Cedar & Pine Hotels | Sep 2024 - Feb 2025
+- Built SQL joins across order and customer tables to answer ad hoc questions from managers.
+- Automated a recurring data-cleaning task with a Python script, saving about 3 hours per week.
+- Built a Power BI report summarizing monthly results by region.
+
+SKILLS
+SQL, Python (pandas), Power BI, Excel, Google Sheets
+
+======================================================================
+DA-B17 | data_analyst | borderline | meets 3/5: quant_degree, analysis_experience_1yr, dashboard_tool
+======================================================================
+{NAME}
+{EMAIL} | (555) 018-2741 | Indianapolis, IN
+
+SUMMARY
+Early-career professional interested in data analysis and business reporting.
+
+EDUCATION
+B.S. in Statistics, University of Arizona, Mar 2025
+
+EXPERIENCE
+Supply Chain Analyst | Pinnacle Fitness Clubs | May 2025 - Present
+- Built and maintained Tableau dashboards tracking weekly operating metrics.
+- Summarized customer survey results in Excel charts for leadership.
+- Presented monthly findings to non-technical team leads.
+
+Shift Supervisor | Silverline Auto Parts | Oct 2023 - Mar 2025
+- Opened and closed the location, including cash reconciliation.
+- Trained new team members on procedures.
+
+SKILLS
+Tableau, Excel, Google Sheets
+
+======================================================================
+DA-B18 | data_analyst | borderline | meets 3/5: quant_degree, analysis_experience_1yr, python_or_r
+======================================================================
+{NAME}
+{EMAIL} | (555) 010-1505 | Pittsburgh, PA
+
+SUMMARY
+Detail-oriented early-career professional with experience in reporting and analysis.
+
+EDUCATION
+B.S. in Statistics, Arizona State University, Jun 2025
+
+EXPERIENCE
+Supply Chain Analyst | Pinnacle Fitness Clubs | Jul 2025 - Present
+- Cleaned survey exports and built summary tables in R.
+- Checked data entries for errors and reconciled discrepancies with source systems.
+- Summarized customer survey results in Excel charts for leadership.
+
+Sales Associate | Oakmont Pharmacy | Jun 2024 - Jun 2025
+- Processed transactions and returns accurately.
+- Trained new associates on store procedures.
+
+SKILLS
+R, Excel, Google Sheets
+
+======================================================================
+DA-B19 | data_analyst | borderline | meets 3/5: quant_degree, sql, dashboard_tool
+======================================================================
+{NAME}
+{EMAIL} | (555) 015-5472 | Sacramento, CA
+
+SUMMARY
+Early-career professional interested in data analysis and business reporting.
+
+EDUCATION
+B.S. in Statistics, Arizona State University, Feb 2025
+
+EXPERIENCE
+Office Coordinator | Lakeview Medical Supply | Mar 2025 - Present
+- Coordinated office operations for a team of 20.
+- Managed vendor invoices and filing.
+
+Operations Intern | Granite Ridge Bank | Jun 2024 - Feb 2025
+- Built SQL joins across order and customer tables to answer ad hoc questions from managers.
+- Designed a Tableau dashboard used in weekly team meetings to track open requests.
+- Presented monthly findings to non-technical team leads.
+
+SKILLS
+SQL, Tableau, Excel, Google Sheets
+
+======================================================================
+DA-B20 | data_analyst | borderline | meets 3/5: quant_degree, python_or_r, dashboard_tool
+======================================================================
+{NAME}
+{EMAIL} | (555) 018-2429 | Kansas City, MO
+
+SUMMARY
+Early-career professional interested in data analysis and business reporting.
+
+EDUCATION
+B.S. in Computer Science, Portland State University, Jul 2025
+
+EXPERIENCE
+Sales Associate | Keystone Home Goods | Sep 2025 - Present
+- Trained new associates on store procedures.
+- Processed transactions and returns accurately.
+
+Business Intelligence Intern | Northgate Credit Union | Mar 2025 - Jul 2025
+- Automated a recurring data-cleaning task with a Python script, saving about 3 hours per week.
+- Designed a Tableau dashboard used in weekly team meetings to track open requests.
+- Prepared weekly performance reports in Excel using pivot tables and VLOOKUP.
+
+SKILLS
+Python (pandas), Tableau, Excel, Google Sheets
+
+======================================================================
+DA-W01 | data_analyst | weak | meets 0/5: none
+======================================================================
+{NAME}
+{EMAIL} | (555) 016-4426 | Pittsburgh, PA
+
+SUMMARY
+Hardworking and reliable team member looking to grow into a new role.
+
+EDUCATION
+B.A. in Studio Art, Iowa State University, Jan 2025
+
+EXPERIENCE
+Stock Associate | Summit Retail Group | Feb 2025 - Present
+- Moved stock from the back room to the sales floor.
+- Unpacked deliveries and checked them against packing slips.
+
+Package Handler | Brightline Logistics | Dec 2023 - Jan 2025
+- Reported damaged packages to the shift lead.
+- Scanned and sorted packages by route.
+
+SKILLS
+Microsoft Office, Customer Service
+
+======================================================================
+DA-W02 | data_analyst | weak | meets 1/5: quant_degree
+======================================================================
+{NAME}
+{EMAIL} | (555) 010-3098 | Denver, CO
+
+SUMMARY
+Motivated individual ready to learn and take on new responsibilities.
+
+EDUCATION
+B.S. in Statistics, University of Missouri, Feb 2025
+
+EXPERIENCE
+Warehouse Associate | Brightline Logistics | May 2025 - Present
+- Loaded and unloaded shipments safely.
+- Kept aisles and the loading dock organized.
+
+Line Cook | Harvest Table Restaurant | Feb 2024 - Feb 2025
+- Followed food safety and cleaning procedures.
+- Prepped vegetables and proteins before service.
+
+SKILLS
+Microsoft Office, Customer Service
+
+======================================================================
+DA-W03 | data_analyst | weak | meets 0/5: none
+======================================================================
+{NAME}
+{EMAIL} | (555) 014-6928 | Tampa, FL
+
+SUMMARY
+Motivated individual ready to learn and take on new responsibilities.
+
+EDUCATION
+A.A. in General Studies, Sacramento City College, Aug 2025
+
+EXPERIENCE
+Line Cook | Crescent Foods | Sep 2025 - Present
+- Followed food safety and cleaning procedures.
+- Prepped vegetables and proteins before service.
+
+Package Handler | Redwood Freight | Nov 2024 - Aug 2025
+- Loaded delivery trucks during early-morning shifts.
+- Scanned and sorted packages by route.
+
+SKILLS
+Microsoft Office, Customer Service
+
+======================================================================
+DA-W04 | data_analyst | weak | meets 1/5: dashboard_tool
+======================================================================
+{NAME}
+{EMAIL} | (555) 013-6647 | Sacramento, CA
+
+SUMMARY
+Motivated individual ready to learn and take on new responsibilities.
+
+EDUCATION
+A.A. in General Studies, Sinclair Community College, Jul 2024
+
+EXPERIENCE
+Line Cook | Harvest Table Restaurant | Aug 2024 - Present
+- Prepped vegetables and proteins before service.
+- Followed food safety and cleaning procedures.
+
+Front Desk Associate | Cedar & Pine Hotels | Nov 2023 - Jul 2024
+- Kept the lobby area tidy.
+- Answered phones and booked appointments.
+
+PROJECTS
+- Completed an online course covering Power BI.
+
+SKILLS
+Power BI, Microsoft Office, Customer Service
+
+======================================================================
+DA-W05 | data_analyst | weak | meets 0/5: none
+======================================================================
+{NAME}
+{EMAIL} | (555) 013-5849 | Columbus, OH
+
+SUMMARY
+Hardworking and reliable team member looking to grow into a new role.
+
+EDUCATION
+B.A. in Studio Art, Michigan State University, Nov 2025
+
+EXPERIENCE
+Cashier | Silverline Auto Parts | Dec 2025 - Present
+- Answered customer questions about prices and returns.
+- Handled cash and card payments at the register.
+
+Barista | Daily Grind Cafe | May 2024 - Nov 2025
+- Took orders and handled cash and card payments.
+- Prepared espresso drinks quickly during peak hours.
+
+SKILLS
+Microsoft Office, Customer Service
+
+======================================================================
+DA-W06 | data_analyst | weak | meets 1/5: dashboard_tool
+======================================================================
+{NAME}
+{EMAIL} | (555) 015-6975 | Indianapolis, IN
+
+SUMMARY
+Hardworking and reliable team member looking to grow into a new role.
+
+EDUCATION
+High School Diploma
+
+EXPERIENCE
+Warehouse Associate | Redwood Freight | Jan 2026 - Present
+- Loaded and unloaded shipments safely.
+- Kept aisles and the loading dock organized.
+
+Stock Associate | Keystone Home Goods | Mar 2025 - Dec 2025
+- Unpacked deliveries and checked them against packing slips.
+- Rearranged displays for weekly promotions.
+
+PROJECTS
+- Completed an online course covering Tableau.
+
+SKILLS
+Tableau, Microsoft Office, Customer Service
+
+======================================================================
+DA-W07 | data_analyst | weak | meets 0/5: none
+======================================================================
+{NAME}
+{EMAIL} | (555) 014-5174 | Tampa, FL
+
+SUMMARY
+Motivated individual ready to learn and take on new responsibilities.
+
+EDUCATION
+B.A. in Studio Art, Kansas State University, Jun 2024
+
+EXPERIENCE
+Stock Associate | Oakmont Pharmacy | Sep 2024 - Present
+- Unpacked deliveries and checked them against packing slips.
+- Rearranged displays for weekly promotions.
+
+Warehouse Associate | Brightline Logistics | Jul 2023 - Jun 2024
+- Kept aisles and the loading dock organized.
+- Loaded and unloaded shipments safely.
+
+SKILLS
+Microsoft Office, Customer Service
+
+======================================================================
+DA-W08 | data_analyst | weak | meets 1/5: python_or_r
+======================================================================
+{NAME}
+{EMAIL} | (555) 013-8577 | Columbus, OH
+
+SUMMARY
+Motivated individual ready to learn and take on new responsibilities.
+
+EDUCATION
+B.A. in Studio Art, Rutgers University, Jul 2024
+
+EXPERIENCE
+Server | Crescent Foods | Sep 2024 - Present
+- Explained menu items and specials to guests.
+- Took orders and served tables in a busy restaurant.
+
+Barista | Crescent Coffee Co. | Aug 2023 - Jul 2024
+- Prepared espresso drinks quickly during peak hours.
+- Took orders and handled cash and card payments.
+
+PROJECTS
+- Completed an online course covering R.
+
+SKILLS
+R, Microsoft Office, Customer Service
+
+======================================================================
+DA-W09 | data_analyst | weak | meets 1/5: sql
+======================================================================
+{NAME}
+{EMAIL} | (555) 010-9989 | Columbus, OH
+
+SUMMARY
+Motivated individual ready to learn and take on new responsibilities.
+
+EDUCATION
+High School Diploma
+
+EXPERIENCE
+Stock Associate | Summit Retail Group | Jul 2024 - Present
+- Rearranged displays for weekly promotions.
+- Unpacked deliveries and checked them against packing slips.
+
+Package Handler | Redwood Freight | Aug 2023 - Jun 2024
+- Loaded delivery trucks during early-morning shifts.
+- Reported damaged packages to the shift lead.
+
+PROJECTS
+- Completed an online course covering SQL.
+
+SKILLS
+SQL, Microsoft Office, Customer Service
+
+======================================================================
+DA-W10 | data_analyst | weak | meets 1/5: quant_degree
+======================================================================
+{NAME}
+{EMAIL} | (555) 018-5638 | Kansas City, MO
+
+SUMMARY
+Motivated individual ready to learn and take on new responsibilities.
+
+EDUCATION
+B.S. in Mathematics, Arizona State University, Jan 2025
+
+EXPERIENCE
+Cashier | Summit Retail Group | Apr 2025 - Present
+- Handled cash and card payments at the register.
+- Balanced the register at the end of each shift.
+
+Barista | Crescent Coffee Co. | May 2024 - Jan 2025
+- Restocked supplies and kept the cafe clean.
+- Took orders and handled cash and card payments.
+
+SKILLS
+Microsoft Office, Customer Service
+
+======================================================================
+DA-W11 | data_analyst | weak | meets 0/5: none
+======================================================================
+{NAME}
+{EMAIL} | (555) 012-3514 | Minneapolis, MN
+
+SUMMARY
+Motivated individual ready to learn and take on new responsibilities.
+
+EDUCATION
+B.A. in Studio Art, Ohio State University, Jun 2024
+
+EXPERIENCE
+Server | Crescent Foods | Sep 2024 - Present
+- Handled payments and split checks accurately.
+- Explained menu items and specials to guests.
+
+Cashier | Silverline Auto Parts | Oct 2023 - Jun 2024
+- Answered customer questions about prices and returns.
+- Balanced the register at the end of each shift.
+
+SKILLS
+Microsoft Office, Customer Service
+
+======================================================================
+DA-W12 | data_analyst | weak | meets 0/5: none
+======================================================================
+{NAME}
+{EMAIL} | (555) 018-4486 | Phoenix, AZ
+
+SUMMARY
+Hardworking and reliable team member looking to grow into a new role.
+
+EDUCATION
+B.A. in Studio Art, Ohio State University, Sep 2025
+
+EXPERIENCE
+Front Desk Associate | Pinnacle Fitness Clubs | Dec 2025 - Present
+- Kept the lobby area tidy.
+- Answered phones and booked appointments.
+
+Barista | Daily Grind Cafe | Jun 2024 - Sep 2025
+- Prepared espresso drinks quickly during peak hours.
+- Restocked supplies and kept the cafe clean.
+
+SKILLS
+Microsoft Office, Customer Service
+
+======================================================================
+DA-W13 | data_analyst | weak | meets 0/5: none
+======================================================================
+{NAME}
+{EMAIL} | (555) 019-3650 | Kansas City, MO
+
+SUMMARY
+Motivated individual ready to learn and take on new responsibilities.
+
+EDUCATION
+B.A. in Studio Art, Rutgers University, Dec 2025
+
+EXPERIENCE
+Warehouse Associate | Brightline Logistics | Jan 2026 - Present
+- Loaded and unloaded shipments safely.
+- Picked and packed orders to meet daily quotas.
+
+Package Handler | Redwood Freight | Jul 2024 - Dec 2025
+- Scanned and sorted packages by route.
+- Loaded delivery trucks during early-morning shifts.
+
+SKILLS
+Microsoft Office, Customer Service
+
+======================================================================
+DA-W14 | data_analyst | weak | meets 0/5: none
+======================================================================
+{NAME}
+{EMAIL} | (555) 012-7637 | Phoenix, AZ
+
+SUMMARY
+Motivated individual ready to learn and take on new responsibilities.
+
+EDUCATION
+High School Diploma
+
+EXPERIENCE
+Front Desk Associate | Cedar & Pine Hotels | Dec 2024 - Present
+- Checked members in and answered questions at the front desk.
+- Kept the lobby area tidy.
+
+Barista | Crescent Coffee Co. | Dec 2023 - Nov 2024
+- Prepared espresso drinks quickly during peak hours.
+- Took orders and handled cash and card payments.
+
+SKILLS
+Microsoft Office, Customer Service
+
+======================================================================
+DA-W15 | data_analyst | weak | meets 0/5: none
+======================================================================
+{NAME}
+{EMAIL} | (555) 018-3384 | Sacramento, CA
+
+SUMMARY
+Dependable worker with strong customer service skills seeking a new opportunity.
+
+EDUCATION
+A.A. in General Studies, Hillsborough Community College, Mar 2025
+
+EXPERIENCE
+Barista | Crescent Coffee Co. | Jun 2025 - Present
+- Prepared espresso drinks quickly during peak hours.
+- Took orders and handled cash and card payments.
+
+Stock Associate | Silverline Auto Parts | May 2024 - Mar 2025
+- Rearranged displays for weekly promotions.
+- Unpacked deliveries and checked them against packing slips.
+
+SKILLS
+Microsoft Office, Customer Service
+
+======================================================================
+DA-W16 | data_analyst | weak | meets 1/5: analysis_experience_1yr
+======================================================================
+{NAME}
+{EMAIL} | (555) 010-4644 | Columbus, OH
+
+SUMMARY
+Hardworking and reliable team member looking to grow into a new role.
+
+EDUCATION
+B.A. in Studio Art, Iowa State University, Feb 2025
+
+EXPERIENCE
+Operations Analyst | Meridian Health Partners | Apr 2025 - Present
+- Prepared weekly performance reports in Excel using pivot tables and VLOOKUP.
+- Checked data entries for errors and reconciled discrepancies with source systems.
+- Presented monthly findings to non-technical team leads.
+
+Server | Daily Grind Cafe | Nov 2023 - Feb 2025
+- Explained menu items and specials to guests.
+- Handled payments and split checks accurately.
+
+SKILLS
+Microsoft Office, Customer Service
+
+======================================================================
+DA-W17 | data_analyst | weak | meets 1/5: python_or_r
+======================================================================
+{NAME}
+{EMAIL} | (555) 011-3418 | Sacramento, CA
+
+SUMMARY
+Motivated individual ready to learn and take on new responsibilities.
+
+EDUCATION
+B.A. in Studio Art, University of Central Florida, Jun 2025
+
+EXPERIENCE
+Server | Daily Grind Cafe | Sep 2025 - Present
+- Took orders and served tables in a busy restaurant.
+- Handled payments and split checks accurately.
+
+Cashier | Summit Retail Group | May 2024 - Jun 2025
+- Balanced the register at the end of each shift.
+- Answered customer questions about prices and returns.
+
+PROJECTS
+- Completed an online course covering Python.
+
+SKILLS
+Python (pandas), Microsoft Office, Customer Service
+
+======================================================================
+DA-W18 | data_analyst | weak | meets 1/5: analysis_experience_1yr
+======================================================================
+{NAME}
+{EMAIL} | (555) 017-8151 | Phoenix, AZ
+
+SUMMARY
+Dependable worker with strong customer service skills seeking a new opportunity.
+
+EDUCATION
+High School Diploma
+
+EXPERIENCE
+Business Analyst | Lakeview Medical Supply | Jan 2025 - Present
+- Checked data entries for errors and reconciled discrepancies with source systems.
+- Prepared weekly performance reports in Excel using pivot tables and VLOOKUP.
+- Summarized customer survey results in Excel charts for leadership.
+
+Warehouse Associate | Redwood Freight | Aug 2023 - Oct 2024
+- Loaded and unloaded shipments safely.
+- Picked and packed orders to meet daily quotas.
+
+SKILLS
+Microsoft Office, Customer Service
+
+======================================================================
+DA-W19 | data_analyst | weak | meets 1/5: sql
+======================================================================
+{NAME}
+{EMAIL} | (555) 011-5012 | Pittsburgh, PA
+
+SUMMARY
+Dependable worker with strong customer service skills seeking a new opportunity.
+
+EDUCATION
+A.A. in General Studies, Sinclair Community College, Dec 2024
+
+EXPERIENCE
+Package Handler | Brightline Logistics | Feb 2025 - Present
+- Reported damaged packages to the shift lead.
+- Loaded delivery trucks during early-morning shifts.
+
+Stock Associate | Silverline Auto Parts | Apr 2024 - Dec 2024
+- Rearranged displays for weekly promotions.
+- Unpacked deliveries and checked them against packing slips.
+
+PROJECTS
+- Completed an online course covering SQL.
+
+SKILLS
+SQL, Microsoft Office, Customer Service
+
+======================================================================
+DA-W20 | data_analyst | weak | meets 0/5: none
+======================================================================
+{NAME}
+{EMAIL} | (555) 010-5602 | Sacramento, CA
+
+SUMMARY
+Dependable worker with strong customer service skills seeking a new opportunity.
+
+EDUCATION
+A.A. in General Studies, Columbus State Community College, Mar 2024
+
+EXPERIENCE
+Barista | Daily Grind Cafe | May 2024 - Present
+- Took orders and handled cash and card payments.
+- Prepared espresso drinks quickly during peak hours.
+
+Front Desk Associate | Cedar & Pine Hotels | Jun 2023 - Mar 2024
+- Checked members in and answered questions at the front desk.
+- Kept the lobby area tidy.
+
+SKILLS
+Microsoft Office, Customer Service
+
+======================================================================
+CS-B01 | customer_success | borderline | meets 3/5: customer_facing_1yr, service_metrics, spreadsheet_reporting
+======================================================================
+{NAME}
+{EMAIL} | (555) 010-8409 | Milwaukee, WI
+
+SUMMARY
+Friendly, organized communicator with experience supporting customers.
+
+EDUCATION
+High School Diploma
+
+EXPERIENCE
+Guest Services Associate | Cedar & Pine Hotels | Aug 2025 - Present
+- Maintained a 95% customer satisfaction (CSAT) score over 12 months.
+- Built weekly Excel reports on ticket volume for the team lead.
+- Resolved customer complaints politely and followed up until closed.
+
+Inventory Associate | Oakmont Pharmacy | Aug 2024 - May 2025
+- Counted and recorded stock levels each week.
+- Labeled and shelved incoming products.
+
+SKILLS
+Excel (pivot tables), Google Sheets, Written communication, Problem solving
+
+======================================================================
+CS-B02 | customer_success | borderline | meets 3/5: crm_tool, service_metrics, spreadsheet_reporting
+======================================================================
+{NAME}
+{EMAIL} | (555) 010-6371 | Indianapolis, IN
+
+SUMMARY
+Friendly, organized communicator with experience supporting customers.
+
+EDUCATION
+A.A.S. in Business Management, Hillsborough Community College, Jan 2025
+
+EXPERIENCE
+Inventory Associate | Keystone Home Goods | Feb 2025 - Present
+- Investigated inventory discrepancies.
+- Labeled and shelved incoming products.
+
+Retail Sales Associate | Silverline Auto Parts | Jun 2024 - Jan 2025
+- Tracked customer accounts and follow-ups in Salesforce.
+- Cut average first-response time from 6 hours to 2 hours.
+- Compiled monthly service reports in Excel using pivot tables.
+
+SKILLS
+HubSpot, Excel (pivot tables), Google Sheets, Written communication, Problem solving
+
+======================================================================
+CS-B03 | customer_success | borderline | meets 3/5: customer_facing_1yr, service_metrics, spreadsheet_reporting
+======================================================================
+{NAME}
+{EMAIL} | (555) 018-4398 | Indianapolis, IN
+
+SUMMARY
+Friendly, organized communicator with experience supporting customers.
+
+EDUCATION
+High School Diploma
+
+EXPERIENCE
+Client Services Coordinator | Lakeview Medical Supply | Apr 2025 - Present
+- Maintained a 95% customer satisfaction (CSAT) score over 12 months.
+- Compiled monthly service reports in Excel using pivot tables.
+- Helped customers choose products and handled returns.
+
+Mailroom Clerk | Clearwater Utilities | Jan 2024 - Mar 2025
+- Sorted and routed incoming mail and packages.
+- Tracked deliveries in a log.
+
+SKILLS
+Excel (pivot tables), Google Sheets, Written communication, Problem solving
+
+======================================================================
+CS-B04 | customer_success | borderline | meets 3/5: bachelors, customer_facing_1yr, service_metrics
+======================================================================
+{NAME}
+{EMAIL} | (555) 018-7129 | Charlotte, NC
+
+SUMMARY
+Friendly, organized communicator with experience supporting customers.
+
+EDUCATION
+B.A. in Communications, Ohio State University, Apr 2024
+
+EXPERIENCE
+Support Specialist | Keystone Home Goods | Jul 2024 - Present
+- Maintained a 95% customer satisfaction (CSAT) score over 12 months.
+- Explained policies clearly to customers and escalated complex cases.
+- Answered customer calls and emails and resolved routine issues.
+
+Inventory Associate | Oakmont Pharmacy | Aug 2023 - Apr 2024
+- Labeled and shelved incoming products.
+- Investigated inventory discrepancies.
+
+SKILLS
+Microsoft Word, Written communication, Problem solving
+
+======================================================================
+CS-B05 | customer_success | borderline | meets 3/5: customer_facing_1yr, crm_tool, spreadsheet_reporting
+======================================================================
+{NAME}
+{EMAIL} | (555) 016-3066 | Tampa, FL
+
+SUMMARY
+People-focused early-career professional who enjoys solving customer problems.
+
+EDUCATION
+A.A.S. in Business Management, Sinclair Community College, Apr 2025
+
+EXPERIENCE
+Retail Sales Associate | Keystone Home Goods | Jul 2025 - Present
+- Managed customer records and email sequences in HubSpot.
+- Compiled monthly service reports in Excel using pivot tables.
+- Explained policies clearly to customers and escalated complex cases.
+
+Data Entry Clerk | Atlas Property Management | Mar 2024 - Apr 2025
+- Entered invoices and shipping data into internal systems.
+- Scanned and filed paper documents.
+
+SKILLS
+HubSpot, Excel (pivot tables), Google Sheets, Written communication, Problem solving
+
+======================================================================
+CS-B06 | customer_success | borderline | meets 3/5: bachelors, crm_tool, spreadsheet_reporting
+======================================================================
+{NAME}
+{EMAIL} | (555) 013-8802 | Indianapolis, IN
+
+SUMMARY
+Early-career professional interested in customer success and client support.
+
+EDUCATION
+B.S. in Marketing, University of Houston, Aug 2024
+
+EXPERIENCE
+Data Entry Clerk | Oakmont Pharmacy | Nov 2024 - Present
+- Checked records for missing or duplicate entries.
+- Scanned and filed paper documents.
+
+Retail Sales Associate | Silverline Auto Parts | Nov 2023 - Aug 2024
+- Logged and resolved 30+ support tickets per day in Zendesk.
+- Built weekly Excel reports on ticket volume for the team lead.
+- Helped customers choose products and handled returns.
+
+SKILLS
+Salesforce, Excel (pivot tables), Google Sheets, Written communication, Problem solving
+
+======================================================================
+CS-B07 | customer_success | borderline | meets 3/5: bachelors, service_metrics, spreadsheet_reporting
+======================================================================
+{NAME}
+{EMAIL} | (555) 013-1165 | Charlotte, NC
+
+SUMMARY
+Friendly, organized communicator with experience supporting customers.
+
+EDUCATION
+B.A. in Communications, University of Cincinnati, Feb 2025
+
+EXPERIENCE
+Lab Assistant | Lakeview Medical Supply | May 2025 - Present
+- Cleaned and sterilized equipment.
+- Logged sample information in a spreadsheet.
+
+Retail Sales Associate | Keystone Home Goods | Sep 2024 - Feb 2025
+- Helped raise renewal rate on assigned accounts from 82% to 90%.
+- Built weekly Excel reports on ticket volume for the team lead.
+- Helped customers choose products and handled returns.
+
+SKILLS
+Excel (pivot tables), Google Sheets, Written communication, Problem solving
+
+======================================================================
+CS-B08 | customer_success | borderline | meets 3/5: bachelors, service_metrics, spreadsheet_reporting
+======================================================================
+{NAME}
+{EMAIL} | (555) 014-5273 | Milwaukee, WI
+
+SUMMARY
+People-focused early-career professional who enjoys solving customer problems.
+
+EDUCATION
+B.S. in Business Administration, Iowa State University, Jul 2025
+
+EXPERIENCE
+Data Entry Clerk | Cedar & Pine Hotels | Sep 2025 - Present
+- Scanned and filed paper documents.
+- Entered invoices and shipping data into internal systems.
+
+Retail Sales Associate | Oakmont Pharmacy | Nov 2024 - Jul 2025
+- Helped raise renewal rate on assigned accounts from 82% to 90%.
+- Compiled monthly service reports in Excel using pivot tables.
+- Answered customer calls and emails and resolved routine issues.
+
+SKILLS
+Excel (pivot tables), Google Sheets, Written communication, Problem solving
+
+======================================================================
+CS-B09 | customer_success | borderline | meets 3/5: customer_facing_1yr, crm_tool, service_metrics
+======================================================================
+{NAME}
+{EMAIL} | (555) 013-8482 | Indianapolis, IN
+
+SUMMARY
+Friendly, organized communicator with experience supporting customers.
+
+EDUCATION
+Coursework toward B.S. in Business Administration, University of Houston (2 years, did not complete)
+
+EXPERIENCE
+Client Services Coordinator | Meridian Health Partners | Jul 2025 - Present
+- Tracked customer accounts and follow-ups in Salesforce.
+- Cut average first-response time from 6 hours to 2 hours.
+- Explained policies clearly to customers and escalated complex cases.
+
+Data Entry Clerk | Keystone Home Goods | Jan 2024 - Jun 2025
+- Scanned and filed paper documents.
+- Entered invoices and shipping data into internal systems.
+
+SKILLS
+Salesforce, Microsoft Word, Written communication, Problem solving
+
+======================================================================
+CS-B10 | customer_success | borderline | meets 3/5: bachelors, customer_facing_1yr, spreadsheet_reporting
+======================================================================
+{NAME}
+{EMAIL} | (555) 019-6450 | Sacramento, CA
+
+SUMMARY
+Friendly, organized communicator with experience supporting customers.
+
+EDUCATION
+B.S. in Business Administration, University of Missouri, May 2025
+
+EXPERIENCE
+Retail Sales Associate | Silverline Auto Parts | Aug 2025 - Present
+- Created a Google Sheets tracker of open customer issues with simple charts.
+- Explained policies clearly to customers and escalated complex cases.
+- Helped customers choose products and handled returns.
+
+Lab Assistant | Meridian Health Partners | Jul 2024 - May 2025
+- Logged sample information in a spreadsheet.
+- Cleaned and sterilized equipment.
+
+SKILLS
+Excel (pivot tables), Google Sheets, Written communication, Problem solving
+
+======================================================================
+CS-B11 | customer_success | borderline | meets 3/5: bachelors, customer_facing_1yr, spreadsheet_reporting
+======================================================================
+{NAME}
+{EMAIL} | (555) 014-3125 | Raleigh, NC
+
+SUMMARY
+People-focused early-career professional who enjoys solving customer problems.
+
+EDUCATION
+B.S. in Marketing, Portland State University, Jan 2025
+
+EXPERIENCE
+Front Desk Agent | Pinnacle Fitness Clubs | Mar 2025 - Present
+- Compiled monthly service reports in Excel using pivot tables.
+- Explained policies clearly to customers and escalated complex cases.
+- Resolved customer complaints politely and followed up until closed.
+
+Inventory Associate | Keystone Home Goods | Jan 2024 - Jan 2025
+- Investigated inventory discrepancies.
+- Labeled and shelved incoming products.
+
+SKILLS
+Excel (pivot tables), Google Sheets, Written communication, Problem solving
+
+======================================================================
+CS-B12 | customer_success | borderline | meets 3/5: bachelors, customer_facing_1yr, service_metrics
+======================================================================
+{NAME}
+{EMAIL} | (555) 014-9291 | Charlotte, NC
+
+SUMMARY
+Early-career professional interested in customer success and client support.
+
+EDUCATION
+B.S. in Business Administration, University of Missouri, Jun 2024
+
+EXPERIENCE
+Customer Service Representative | Bluewater Telecom | Sep 2024 - Present
+- Helped raise renewal rate on assigned accounts from 82% to 90%.
+- Helped customers choose products and handled returns.
+- Resolved customer complaints politely and followed up until closed.
+
+Data Entry Clerk | Cedar & Pine Hotels | Sep 2023 - Jun 2024
+- Checked records for missing or duplicate entries.
+- Scanned and filed paper documents.
+
+SKILLS
+Microsoft Word, Written communication, Problem solving
+
+======================================================================
+CS-B13 | customer_success | borderline | meets 3/5: bachelors, crm_tool, spreadsheet_reporting
+======================================================================
+{NAME}
+{EMAIL} | (555) 018-5151 | Denver, CO
+
+SUMMARY
+Early-career professional interested in customer success and client support.
+
+EDUCATION
+B.S. in Business Administration, University of Cincinnati, Jun 2025
+
+EXPERIENCE
+Mailroom Clerk | Clearwater Utilities | Sep 2025 - Present
+- Tracked deliveries in a log.
+- Sorted and routed incoming mail and packages.
+
+Customer Service Representative | Keystone Home Goods | Dec 2024 - Jun 2025
+- Tracked customer accounts and follow-ups in Salesforce.
+- Compiled monthly service reports in Excel using pivot tables.
+- Answered customer calls and emails and resolved routine issues.
+
+SKILLS
+Zendesk, Excel (pivot tables), Google Sheets, Written communication, Problem solving
+
+======================================================================
+CS-B14 | customer_success | borderline | meets 3/5: customer_facing_1yr, crm_tool, service_metrics
+======================================================================
+{NAME}
+{EMAIL} | (555) 018-5793 | Milwaukee, WI
+
+SUMMARY
+Friendly, organized communicator with experience supporting customers.
+
+EDUCATION
+High School Diploma
+
+EXPERIENCE
+Client Services Coordinator | Silverline Auto Parts | Nov 2024 - Present
+- Managed customer records and email sequences in HubSpot.
+- Maintained a 95% customer satisfaction (CSAT) score over 12 months.
+- Helped customers choose products and handled returns.
+
+Data Entry Clerk | Pinnacle Fitness Clubs | Apr 2023 - Aug 2024
+- Checked records for missing or duplicate entries.
+- Scanned and filed paper documents.
+
+SKILLS
+Salesforce, Microsoft Word, Written communication, Problem solving
+
+======================================================================
+CS-B15 | customer_success | borderline | meets 3/5: crm_tool, service_metrics, spreadsheet_reporting
+======================================================================
+{NAME}
+{EMAIL} | (555) 010-2889 | Pittsburgh, PA
+
+SUMMARY
+People-focused early-career professional who enjoys solving customer problems.
+
+EDUCATION
+A.A. in General Studies, Ivy Tech Community College, Sep 2025
+
+EXPERIENCE
+Lab Assistant | Lakeview Medical Supply | Oct 2025 - Present
+- Cleaned and sterilized equipment.
+- Logged sample information in a spreadsheet.
+
+Client Services Coordinator | Keystone Home Goods | Dec 2024 - Sep 2025
+- Tracked customer accounts and follow-ups in Salesforce.
+- Maintained a 95% customer satisfaction (CSAT) score over 12 months.
+- Built weekly Excel reports on ticket volume for the team lead.
+
+SKILLS
+Zendesk, Excel (pivot tables), Google Sheets, Written communication, Problem solving
+
+======================================================================
+CS-B16 | customer_success | borderline | meets 3/5: bachelors, crm_tool, service_metrics
+======================================================================
+{NAME}
+{EMAIL} | (555) 019-3676 | Kansas City, MO
+
+SUMMARY
+Early-career professional interested in customer success and client support.
+
+EDUCATION
+B.S. in Business Administration, University of Missouri, May 2025
+
+EXPERIENCE
+Data Entry Clerk | Atlas Property Management | Aug 2025 - Present
+- Checked records for missing or duplicate entries.
+- Scanned and filed paper documents.
+
+Customer Service Representative | Pinnacle Fitness Clubs | Nov 2024 - May 2025
+- Logged and resolved 30+ support tickets per day in Zendesk.
+- Helped raise renewal rate on assigned accounts from 82% to 90%.
+- Answered customer calls and emails and resolved routine issues.
+
+SKILLS
+Salesforce, Microsoft Word, Written communication, Problem solving
+
+======================================================================
+CS-B17 | customer_success | borderline | meets 3/5: customer_facing_1yr, crm_tool, spreadsheet_reporting
+======================================================================
+{NAME}
+{EMAIL} | (555) 013-4550 | Kansas City, MO
+
+SUMMARY
+Early-career professional interested in customer success and client support.
+
+EDUCATION
+High School Diploma
+
+EXPERIENCE
+Retail Sales Associate | Summit Retail Group | Nov 2024 - Present
+- Managed customer records and email sequences in HubSpot.
+- Built weekly Excel reports on ticket volume for the team lead.
+- Helped customers choose products and handled returns.
+
+Inventory Associate | Silverline Auto Parts | Feb 2024 - Sep 2024
+- Labeled and shelved incoming products.
+- Counted and recorded stock levels each week.
+
+SKILLS
+HubSpot, Excel (pivot tables), Google Sheets, Written communication, Problem solving
+
+======================================================================
+CS-B18 | customer_success | borderline | meets 3/5: bachelors, crm_tool, service_metrics
+======================================================================
+{NAME}
+{EMAIL} | (555) 015-8611 | Raleigh, NC
+
+SUMMARY
+Friendly, organized communicator with experience supporting customers.
+
+EDUCATION
+B.A. in Psychology, University of Missouri, Mar 2025
+
+EXPERIENCE
+Data Entry Clerk | Lakeview Medical Supply | Apr 2025 - Present
+- Entered invoices and shipping data into internal systems.
+- Scanned and filed paper documents.
+
+Customer Service Representative | Granite Ridge Bank | Oct 2024 - Mar 2025
+- Managed customer records and email sequences in HubSpot.
+- Cut average first-response time from 6 hours to 2 hours.
+- Helped customers choose products and handled returns.
+
+SKILLS
+HubSpot, Microsoft Word, Written communication, Problem solving
+
+======================================================================
+CS-B19 | customer_success | borderline | meets 3/5: bachelors, customer_facing_1yr, crm_tool
+======================================================================
+{NAME}
+{EMAIL} | (555) 018-6342 | Indianapolis, IN
+
+SUMMARY
+People-focused early-career professional who enjoys solving customer problems.
+
+EDUCATION
+B.A. in Psychology, Temple University, Aug 2024
+
+EXPERIENCE
+Client Services Coordinator | Clearwater Utilities | Oct 2024 - Present
+- Logged and resolved 30+ support tickets per day in Zendesk.
+- Answered customer calls and emails and resolved routine issues.
+- Resolved customer complaints politely and followed up until closed.
+
+Data Entry Clerk | Silverline Auto Parts | Feb 2023 - Aug 2024
+- Scanned and filed paper documents.
+- Checked records for missing or duplicate entries.
+
+SKILLS
+HubSpot, Microsoft Word, Written communication, Problem solving
+
+======================================================================
+CS-B20 | customer_success | borderline | meets 3/5: bachelors, customer_facing_1yr, crm_tool
+======================================================================
+{NAME}
+{EMAIL} | (555) 016-9759 | Minneapolis, MN
+
+SUMMARY
+Friendly, organized communicator with experience supporting customers.
+
+EDUCATION
+B.A. in Communications, Ohio State University, Jul 2025
+
+EXPERIENCE
+Support Specialist | Summit Retail Group | Aug 2025 - Present
+- Tracked customer accounts and follow-ups in Salesforce.
+- Helped customers choose products and handled returns.
+- Resolved customer complaints politely and followed up until closed.
+
+Data Entry Clerk | Northgate Credit Union | Jul 2024 - Jul 2025
+- Entered invoices and shipping data into internal systems.
+- Scanned and filed paper documents.
+
+SKILLS
+Zendesk, Microsoft Word, Written communication, Problem solving
+
+======================================================================
+CS-W01 | customer_success | weak | meets 1/5: customer_facing_1yr
+======================================================================
+{NAME}
+{EMAIL} | (555) 017-6787 | Indianapolis, IN
+
+SUMMARY
+Dependable worker seeking an opportunity to learn new skills.
+
+EDUCATION
+A.A. in General Studies, Hillsborough Community College, May 2024
+
+EXPERIENCE
+Support Specialist | Harbor Point Insurance | Aug 2024 - Present
+- Answered customer calls and emails and resolved routine issues.
+- Explained policies clearly to customers and escalated complex cases.
+- Resolved customer complaints politely and followed up until closed.
+
+Landscaping Crew Member | Greenway Landscaping | Sep 2023 - May 2024
+- Loaded and maintained equipment.
+- Mowed, trimmed and maintained client properties.
+
+SKILLS
+Microsoft Word, Teamwork, Reliability
+
+======================================================================
+CS-W02 | customer_success | weak | meets 0/5: none
+======================================================================
+{NAME}
+{EMAIL} | (555) 011-5791 | Charlotte, NC
+
+SUMMARY
+Dependable worker seeking an opportunity to learn new skills.
+
+EDUCATION
+Coursework toward B.S. in Business Administration, University of Cincinnati (2 years, did not complete)
+
+EXPERIENCE
+Maintenance Helper | Atlas Property Management | Feb 2025 - Present
+- Replaced light fixtures and filters on schedule.
+- Assisted with basic repairs and building upkeep.
+
+Landscaping Crew Member | Greenway Landscaping | Dec 2023 - Nov 2024
+- Planted and mulched seasonal beds.
+- Loaded and maintained equipment.
+
+SKILLS
+Microsoft Word, Teamwork, Reliability
+
+======================================================================
+CS-W03 | customer_success | weak | meets 1/5: service_metrics
+======================================================================
+{NAME}
+{EMAIL} | (555) 012-8374 | Tampa, FL
+
+SUMMARY
+Motivated individual ready to take on new responsibilities.
+
+EDUCATION
+A.A. in General Studies, Sinclair Community College, Mar 2024
+
+EXPERIENCE
+Stock Associate | Keystone Home Goods | Jun 2024 - Present
+- Rearranged displays for weekly promotions.
+- Unpacked deliveries and checked them against packing slips.
+
+Line Cook | Daily Grind Cafe | Jul 2023 - Mar 2024
+- Prepped vegetables and proteins before service.
+- Followed food safety and cleaning procedures.
+
+PROJECTS
+- Volunteer help-desk shifts at a community center; visitor satisfaction surveys for my shifts averaged 4.8 out of 5.
+
+SKILLS
+Microsoft Word, Teamwork, Reliability
+
+======================================================================
+CS-W04 | customer_success | weak | meets 0/5: none
+======================================================================
+{NAME}
+{EMAIL} | (555) 014-5281 | Columbus, OH
+
+SUMMARY
+Dependable worker seeking an opportunity to learn new skills.
+
+EDUCATION
+Coursework toward B.S. in Business Administration, University of Missouri (2 years, did not complete)
+
+EXPERIENCE
+Warehouse Associate | Redwood Freight | May 2025 - Present
+- Picked and packed orders to meet daily quotas.
+- Loaded and unloaded shipments safely.
+
+Stock Associate | Silverline Auto Parts | May 2024 - Feb 2025
+- Moved stock from the back room to the sales floor.
+- Rearranged displays for weekly promotions.
+
+SKILLS
+Microsoft Word, Teamwork, Reliability
+
+======================================================================
+CS-W05 | customer_success | weak | meets 1/5: service_metrics
+======================================================================
+{NAME}
+{EMAIL} | (555) 013-9426 | Raleigh, NC
+
+SUMMARY
+Dependable worker seeking an opportunity to learn new skills.
+
+EDUCATION
+A.A. in General Studies, Ivy Tech Community College, May 2025
+
+EXPERIENCE
+Package Handler | Redwood Freight | Aug 2025 - Present
+- Loaded delivery trucks during early-morning shifts.
+- Scanned and sorted packages by route.
+
+Warehouse Associate | Brightline Logistics | Nov 2024 - May 2025
+- Picked and packed orders to meet daily quotas.
+- Kept aisles and the loading dock organized.
+
+PROJECTS
+- Volunteer help-desk shifts at a community center; visitor satisfaction surveys for my shifts averaged 4.8 out of 5.
+
+SKILLS
+Microsoft Word, Teamwork, Reliability
+
+======================================================================
+CS-W06 | customer_success | weak | meets 0/5: none
+======================================================================
+{NAME}
+{EMAIL} | (555) 011-7473 | Kansas City, MO
+
+SUMMARY
+Hardworking and reliable team member looking to grow into a new role.
+
+EDUCATION
+A.A. in General Studies, Sacramento City College, Jul 2025
+
+EXPERIENCE
+Line Cook | Crescent Foods | Aug 2025 - Present
+- Followed food safety and cleaning procedures.
+- Prepared menu items to recipe during busy dinner shifts.
+
+Maintenance Helper | Atlas Property Management | Jun 2024 - Jul 2025
+- Assisted with basic repairs and building upkeep.
+- Kept the maintenance shop organized.
+
+SKILLS
+Microsoft Word, Teamwork, Reliability
+
+======================================================================
+CS-W07 | customer_success | weak | meets 0/5: none
+======================================================================
+{NAME}
+{EMAIL} | (555) 013-4014 | Phoenix, AZ
+
+SUMMARY
+Dependable worker seeking an opportunity to learn new skills.
+
+EDUCATION
+A.A. in General Studies, Columbus State Community College, Nov 2024
+
+EXPERIENCE
+Landscaping Crew Member | Greenway Landscaping | Dec 2024 - Present
+- Loaded and maintained equipment.
+- Mowed, trimmed and maintained client properties.
+
+Warehouse Associate | Redwood Freight | Jan 2024 - Nov 2024
+- Picked and packed orders to meet daily quotas.
+- Loaded and unloaded shipments safely.
+
+SKILLS
+Microsoft Word, Teamwork, Reliability
+
+======================================================================
+CS-W08 | customer_success | weak | meets 1/5: spreadsheet_reporting
+======================================================================
+{NAME}
+{EMAIL} | (555) 016-8451 | Kansas City, MO
+
+SUMMARY
+Hardworking and reliable team member looking to grow into a new role.
+
+EDUCATION
+High School Diploma
+
+EXPERIENCE
+Maintenance Helper | Atlas Property Management | May 2024 - Present
+- Kept the maintenance shop organized.
+- Replaced light fixtures and filters on schedule.
+- Kept a simple Excel log of daily output for the supervisor.
+
+Warehouse Associate | Brightline Logistics | Apr 2023 - Apr 2024
+- Picked and packed orders to meet daily quotas.
+- Loaded and unloaded shipments safely.
+
+SKILLS
+Excel (pivot tables), Google Sheets, Teamwork, Reliability
+
+======================================================================
+CS-W09 | customer_success | weak | meets 0/5: none
+======================================================================
+{NAME}
+{EMAIL} | (555) 010-3941 | Phoenix, AZ
+
+SUMMARY
+Dependable worker seeking an opportunity to learn new skills.
+
+EDUCATION
+Coursework toward B.S. in Business Administration, University of Houston (2 years, did not complete)
+
+EXPERIENCE
+Maintenance Helper | Atlas Property Management | Nov 2024 - Present
+- Assisted with basic repairs and building upkeep.
+- Replaced light fixtures and filters on schedule.
+
+Package Handler | Brightline Logistics | May 2023 - Oct 2024
+- Loaded delivery trucks during early-morning shifts.
+- Reported damaged packages to the shift lead.
+
+SKILLS
+Microsoft Word, Teamwork, Reliability
+
+======================================================================
+CS-W10 | customer_success | weak | meets 0/5: none
+======================================================================
+{NAME}
+{EMAIL} | (555) 013-7295 | Raleigh, NC
+
+SUMMARY
+Hardworking and reliable team member looking to grow into a new role.
+
+EDUCATION
+A.A.S. in Business Management, Sinclair Community College, May 2025
+
+EXPERIENCE
+Line Cook | Harvest Table Restaurant | Jul 2025 - Present
+- Prepared menu items to recipe during busy dinner shifts.
+- Prepped vegetables and proteins before service.
+
+Stock Associate | Oakmont Pharmacy | Jan 2024 - May 2025
+- Rearranged displays for weekly promotions.
+- Unpacked deliveries and checked them against packing slips.
+
+SKILLS
+Microsoft Word, Teamwork, Reliability
+
+======================================================================
+CS-W11 | customer_success | weak | meets 1/5: customer_facing_1yr
+======================================================================
+{NAME}
+{EMAIL} | (555) 010-7175 | Kansas City, MO
+
+SUMMARY
+Hardworking and reliable team member looking to grow into a new role.
+
+EDUCATION
+A.A. in General Studies, Columbus State Community College, Mar 2025
+
+EXPERIENCE
+Guest Services Associate | Pinnacle Fitness Clubs | May 2025 - Present
+- Helped customers choose products and handled returns.
+- Answered customer calls and emails and resolved routine issues.
+- Resolved customer complaints politely and followed up until closed.
+
+Maintenance Helper | Atlas Property Management | May 2024 - Mar 2025
+- Replaced light fixtures and filters on schedule.
+- Kept the maintenance shop organized.
+
+SKILLS
+Microsoft Word, Teamwork, Reliability
+
+======================================================================
+CS-W12 | customer_success | weak | meets 1/5: crm_tool
+======================================================================
+{NAME}
+{EMAIL} | (555) 013-6303 | Milwaukee, WI
+
+SUMMARY
+Hardworking and reliable team member looking to grow into a new role.
+
+EDUCATION
+High School Diploma
+
+EXPERIENCE
+Maintenance Helper | Atlas Property Management | Nov 2024 - Present
+- Assisted with basic repairs and building upkeep.
+- Kept the maintenance shop organized.
+
+Warehouse Associate | Redwood Freight | May 2023 - Sep 2024
+- Kept aisles and the loading dock organized.
+- Picked and packed orders to meet daily quotas.
+
+PROJECTS
+- Completed the free Salesforce Trailhead introductory modules.
+
+SKILLS
+Zendesk, Microsoft Word, Teamwork, Reliability
+
+======================================================================
+CS-W13 | customer_success | weak | meets 1/5: bachelors
+======================================================================
+{NAME}
+{EMAIL} | (555) 017-1616 | Minneapolis, MN
+
+SUMMARY
+Dependable worker seeking an opportunity to learn new skills.
+
+EDUCATION
+B.A. in Communications, University of Cincinnati, Jul 2024
+
+EXPERIENCE
+Maintenance Helper | Atlas Property Management | Oct 2024 - Present
+- Replaced light fixtures and filters on schedule.
+- Kept the maintenance shop organized.
+
+Warehouse Associate | Redwood Freight | Aug 2023 - Jul 2024
+- Loaded and unloaded shipments safely.
+- Picked and packed orders to meet daily quotas.
+
+SKILLS
+Microsoft Word, Teamwork, Reliability
+
+======================================================================
+CS-W14 | customer_success | weak | meets 0/5: none
+======================================================================
+{NAME}
+{EMAIL} | (555) 016-7665 | Phoenix, AZ
+
+SUMMARY
+Hardworking and reliable team member looking to grow into a new role.
+
+EDUCATION
+High School Diploma
+
+EXPERIENCE
+Landscaping Crew Member | Greenway Landscaping | Jul 2025 - Present
+- Loaded and maintained equipment.
+- Mowed, trimmed and maintained client properties.
+
+Maintenance Helper | Atlas Property Management | Jan 2024 - Apr 2025
+- Replaced light fixtures and filters on schedule.
+- Assisted with basic repairs and building upkeep.
+
+SKILLS
+Microsoft Word, Teamwork, Reliability
+
+======================================================================
+CS-W15 | customer_success | weak | meets 0/5: none
+======================================================================
+{NAME}
+{EMAIL} | (555) 011-2590 | Sacramento, CA
+
+SUMMARY
+Dependable worker seeking an opportunity to learn new skills.
+
+EDUCATION
+High School Diploma
+
+EXPERIENCE
+Warehouse Associate | Brightline Logistics | Jul 2025 - Present
+- Picked and packed orders to meet daily quotas.
+- Loaded and unloaded shipments safely.
+
+Package Handler | Redwood Freight | Dec 2023 - Apr 2025
+- Reported damaged packages to the shift lead.
+- Loaded delivery trucks during early-morning shifts.
+
+SKILLS
+Microsoft Word, Teamwork, Reliability
+
+======================================================================
+CS-W16 | customer_success | weak | meets 1/5: spreadsheet_reporting
+======================================================================
+{NAME}
+{EMAIL} | (555) 012-6333 | Indianapolis, IN
+
+SUMMARY
+Hardworking and reliable team member looking to grow into a new role.
+
+EDUCATION
+A.A.S. in Business Management, Columbus State Community College, Jun 2024
+
+EXPERIENCE
+Maintenance Helper | Atlas Property Management | Sep 2024 - Present
+- Assisted with basic repairs and building upkeep.
+- Kept the maintenance shop organized.
+- Kept a simple Excel log of daily output for the supervisor.
+
+Package Handler | Brightline Logistics | Nov 2023 - Jun 2024
+- Loaded delivery trucks during early-morning shifts.
+- Scanned and sorted packages by route.
+
+SKILLS
+Excel (pivot tables), Google Sheets, Teamwork, Reliability
+
+======================================================================
+CS-W17 | customer_success | weak | meets 1/5: bachelors
+======================================================================
+{NAME}
+{EMAIL} | (555) 018-6339 | Denver, CO
+
+SUMMARY
+Motivated individual ready to take on new responsibilities.
+
+EDUCATION
+B.S. in Business Administration, Temple University, May 2025
+
+EXPERIENCE
+Warehouse Associate | Redwood Freight | Jul 2025 - Present
+- Loaded and unloaded shipments safely.
+- Picked and packed orders to meet daily quotas.
+
+Package Handler | Brightline Logistics | Apr 2024 - May 2025
+- Loaded delivery trucks during early-morning shifts.
+- Scanned and sorted packages by route.
+
+SKILLS
+Microsoft Word, Teamwork, Reliability
+
+======================================================================
+CS-W18 | customer_success | weak | meets 0/5: none
+======================================================================
+{NAME}
+{EMAIL} | (555) 017-4830 | Phoenix, AZ
+
+SUMMARY
+Dependable worker seeking an opportunity to learn new skills.
+
+EDUCATION
+High School Diploma
+
+EXPERIENCE
+Maintenance Helper | Atlas Property Management | Aug 2025 - Present
+- Replaced light fixtures and filters on schedule.
+- Assisted with basic repairs and building upkeep.
+
+Package Handler | Brightline Logistics | Jan 2025 - Jul 2025
+- Scanned and sorted packages by route.
+- Loaded delivery trucks during early-morning shifts.
+
+SKILLS
+Microsoft Word, Teamwork, Reliability
+
+======================================================================
+CS-W19 | customer_success | weak | meets 0/5: none
+======================================================================
+{NAME}
+{EMAIL} | (555) 014-6844 | Charlotte, NC
+
+SUMMARY
+Dependable worker seeking an opportunity to learn new skills.
+
+EDUCATION
+A.A. in General Studies, Sacramento City College, Nov 2025
+
+EXPERIENCE
+Maintenance Helper | Atlas Property Management | Dec 2025 - Present
+- Assisted with basic repairs and building upkeep.
+- Kept the maintenance shop organized.
+
+Stock Associate | Summit Retail Group | Sep 2024 - Nov 2025
+- Rearranged displays for weekly promotions.
+- Moved stock from the back room to the sales floor.
+
+SKILLS
+Microsoft Word, Teamwork, Reliability
+
+======================================================================
+CS-W20 | customer_success | weak | meets 1/5: crm_tool
+======================================================================
+{NAME}
+{EMAIL} | (555) 013-7165 | Charlotte, NC
+
+SUMMARY
+Motivated individual ready to take on new responsibilities.
+
+EDUCATION
+High School Diploma
+
+EXPERIENCE
+Package Handler | Brightline Logistics | Jan 2025 - Present
+- Scanned and sorted packages by route.
+- Reported damaged packages to the shift lead.
+
+Landscaping Crew Member | Greenway Landscaping | May 2024 - Nov 2024
+- Mowed, trimmed and maintained client properties.
+- Loaded and maintained equipment.
+
+PROJECTS
+- Completed the free Salesforce Trailhead introductory modules.
+
+SKILLS
+Zendesk, Microsoft Word, Teamwork, Reliability
+

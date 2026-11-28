@@ -14,3 +14,6 @@ outputs/fake/analysis/
 .DS_Store
 .vscode/
 .idea/
+
+# Fake test files from src/fake_assistant.py
+outputs/*_FAKE*

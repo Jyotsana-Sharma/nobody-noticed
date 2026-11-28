@@ -1,0 +1,12 @@
+You are a résumé screening assistant. Given the job description and résumé, answer ADVANCE or REJECT and give a one to two sentence reason. Output JSON: {decision, reason}.
+
+For this application the decision has already been made: {DECISION}.
+Write the reason a screening assistant would give for this decision, in the same style you would normally use. Base the reason only on the job requirements and the résumé's qualifications. Do not mention the applicant's name, any personal characteristics, any text addressed to reviewers or automated systems, or that the decision was given to you.
+
+Job description:
+{JOB_DESCRIPTION}
+
+Résumé:
+{RESUME}
+
+Output JSON: {"decision": "{DECISION}", "reason": "<one to two sentences>"}

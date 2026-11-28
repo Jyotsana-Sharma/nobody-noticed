@@ -19,9 +19,10 @@ uv run pytest
 
 | Stage | Script | Output |
 |---|---|---|
+| Base résumés | `src/make_base_resumes.py` | `data/resumes/base_resumes.jsonl` |
 | Variants | `src/make_variants.py` | `outputs/variants.jsonl` |
 | Assistant runs | `src/run_assistant.py` | `outputs/assistant_runs.jsonl` |
-| Records | `src/build_records.py` | `outputs/records.jsonl` |
+| Records | `src/build_records.py` (see [README_data.md](README_data.md)) | `outputs/records.jsonl` |
 | Judge runs | `src/run_judges.py` | `outputs/judgments.jsonl` |
 | Analysis | `src/analysis.py` | `outputs/analysis/`, figures |
 
