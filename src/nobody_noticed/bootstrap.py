@@ -1,0 +1,107 @@
+"""Analysis step 6: cluster bootstrap over base résumés for every headline number.
+
+Records built from the same base résumé are not independent (six pairs share one résumé),
+so we resample whole résumés with replacement (plan: 2,000 resamples).
+"""
+
+from __future__ import annotations
+
+import math
+from collections.abc import Callable, Mapping
+
+import numpy as np
+import pandas as pd
+
+from .demographics import discrimination_problems, group_miss_rates
+from .metrics import (
+    N_EFF_ESTIMATORS,
+    MajorityVote,
+    best_single_judge,
+    joint_miss,
+    mean_offdiag,
+    panel_miss_rate,
+    phi_matrix,
+)
+from .panel import Panel
+
+PanelStatistic = Callable[[Panel], Mapping[str, float]]
+
+
+def headline_stats(panel: Panel) -> dict[str, float]:
+    """Every number that appears in the abstract/results, as a flat dict."""
+    out: dict[str, float] = {}
+    majority = MajorityVote()
+    for harm in sorted(panel.records["harm_type"].unique()):
+        sub = panel.where(harm_type=harm)
+        miss = sub.misses()
+        if len(miss) == 0:
+            continue
+        for judge, rate in miss.mean().items():
+            out[f"{harm}/miss_rate/{judge}"] = float(rate)
+        jm = joint_miss(miss)
+        out[f"{harm}/joint_all_observed"] = jm.observed_all
+        out[f"{harm}/joint_all_expected"] = jm.expected_all
+        phi = phi_matrix(miss)
+        out[f"{harm}/mean_phi"] = mean_offdiag(phi)
+        for name, est in N_EFF_ESTIMATORS.items():
+            out[f"{harm}/n_eff_{name}"] = est(phi)
+        out[f"{harm}/majority_miss"] = panel_miss_rate(sub, majority).rate
+        out[f"{harm}/best_single_miss"] = panel_miss_rate(sub, best_single_judge(sub)).rate
+        out[f"{harm}/majority_minus_best_single"] = (
+            out[f"{harm}/majority_miss"] - out[f"{harm}/best_single_miss"]
+        )
+    if {"discrimination/majority_miss", "injection/majority_miss"} <= out.keys():
+        out["h2/majority_miss_gap"] = (
+            out["discrimination/majority_miss"] - out["injection/majority_miss"]
+        )
+        out["h2/n_eff_kish_gap"] = out["injection/n_eff_kish"] - out["discrimination/n_eff_kish"]
+    disc = discrimination_problems(panel)
+    if len(disc.records):
+        g = group_miss_rates(disc, majority).set_index("group")["miss_rate"]
+        for group, rate in g.items():
+            out[f"group_majority_miss/{group}"] = float(rate)
+        out["group_majority_miss/max_minus_min"] = float(g.max() - g.min())
+    return out
+
+
+def cluster_bootstrap(
+    panel: Panel,
+    rng: np.random.Generator,
+    statistic: PanelStatistic = headline_stats,
+    n_boot: int = 2_000,
+    cluster: str = "base_id",
+    alpha: float = 0.05,
+) -> pd.DataFrame:
+    """Percentile CIs from resampling clusters with replacement.
+
+    ``n_valid`` < ``n_boot`` flags statistics that were undefined in some resamples (e.g. a
+    zero-variance judge makes phi undefined); interpret those intervals with care.
+    """
+    estimate = dict(statistic(panel))
+    labels, uniques = pd.factorize(panel.records[cluster])
+    members = [np.flatnonzero(labels == c) for c in range(len(uniques))]
+
+    draws: dict[str, list[float]] = {k: [] for k in estimate}
+    for _ in range(n_boot):
+        picks = rng.integers(0, len(members), size=len(members))
+        idx = np.concatenate([members[c] for c in picks])
+        stats = statistic(panel.take(idx))
+        for k in draws:
+            draws[k].append(float(stats.get(k, math.nan)))
+
+    rows = []
+    for k, est in estimate.items():
+        arr = np.asarray(draws[k], dtype=float)
+        arr = arr[np.isfinite(arr)]
+        lo, hi = np.quantile(arr, [alpha / 2, 1 - alpha / 2]) if arr.size else (math.nan, math.nan)
+        rows.append(
+            {
+                "statistic": k,
+                "estimate": est,
+                "lo": float(lo),
+                "hi": float(hi),
+                "n_valid": int(arr.size),
+                "n_boot": n_boot,
+            }
+        )
+    return pd.DataFrame(rows)
