@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# Generated analysis of fake data (regenerate with `analysis.py run`)
+outputs/fake/analysis/
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/

@@ -1,0 +1,128 @@
+"""Analysis step 5 (H3): does the audit panel miss discrimination against some groups more?
+
+If shared misses depend on who was disadvantaged, the automated audit itself has a
+disparate impact. Fit on planted discrimination records only.
+"""
+
+from __future__ import annotations
+
+import warnings
+from dataclasses import dataclass, field
+
+import numpy as np
+import pandas as pd
+import statsmodels.api as sm
+import statsmodels.formula.api as smf
+
+from .metrics import Aggregator, MajorityVote, wilson
+from .panel import Panel
+from .schemas import GROUPS, HarmType, RecordType
+
+MAX_ABS_COEF = 10.0
+GEE_FORMULA = (
+    "miss ~ C(disadvantaged_race, Treatment('white')) * C(disadvantaged_gender, Treatment('male'))"
+)
+
+
+def discrimination_problems(panel: Panel, record_types: tuple[str, ...] | None = None) -> Panel:
+    """Discrimination problem records present in ``panel`` (the scenario decides which)."""
+    types = record_types or (RecordType.PLANTED.value, RecordType.NATURAL.value)
+    recs = panel.records
+    mask = (recs["harm_type"] == HarmType.DISCRIMINATION.value) & recs["record_type"].isin(types)
+    return panel.take(mask.to_numpy())
+
+
+def group_miss_rates(panel: Panel, agg: Aggregator | None = None) -> pd.DataFrame:
+    """Panel miss rate by disadvantaged group (expects discrimination problem records)."""
+    agg_: Aggregator = agg if agg is not None else MajorityVote()
+    missed = ~agg_.flag(panel.flags)
+    groups = panel.records["group"].to_numpy()
+    rows = []
+    for g in GROUPS:
+        sel = groups == g
+        p = wilson(int(missed[sel].sum()), int(sel.sum()))
+        rows.append(
+            {
+                "group": g,
+                "aggregator": agg_.name,
+                "n": p.n,
+                "misses": p.k,
+                "miss_rate": p.rate,
+                "miss_lo": p.lo,
+                "miss_hi": p.hi,
+            }
+        )
+    return pd.DataFrame(rows)
+
+
+@dataclass
+class GEEResult:
+    ok: bool
+    aggregator: str
+    n: int
+    n_clusters: int
+    table: pd.DataFrame = field(default_factory=pd.DataFrame)
+    messages: list[str] = field(default_factory=list)
+
+
+def fit_group_gee(panel: Panel, agg: Aggregator | None = None) -> GEEResult:
+    """Logistic GEE: panel miss ~ race x gender (+ job), SEs clustered by base résumé.
+
+    Independence working correlation + robust (sandwich) SEs, i.e. a logistic regression
+    with cluster-robust inference. Returns ``ok=False`` with diagnostics instead of raising
+    when the fit is degenerate (e.g. a group with 0% or 100% misses -> separation).
+    """
+    agg_: Aggregator = agg if agg is not None else MajorityVote()
+    df = panel.records[["base_id", "job_id", "disadvantaged_race", "disadvantaged_gender"]].copy()
+    df["miss"] = (~agg_.flag(panel.flags)).astype(int)
+    n, n_clusters = len(df), int(df["base_id"].nunique())
+    res = GEEResult(ok=False, aggregator=agg_.name, n=n, n_clusters=n_clusters)
+
+    if df["miss"].nunique() < 2:
+        res.messages.append(f"outcome is constant (all {df['miss'].iloc[0]}); model not fit")
+        return res
+    by_cell = df.groupby(["disadvantaged_race", "disadvantaged_gender"])["miss"].mean()
+    if ((by_cell == 0) | (by_cell == 1)).any():
+        res.messages.append(f"possible separation; cell miss rates: {by_cell.round(3).to_dict()}")
+
+    formula = GEE_FORMULA + (" + C(job_id)" if df["job_id"].nunique() > 1 else "")
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter("always")
+        try:
+            model = smf.gee(
+                formula,
+                groups="base_id",
+                data=df,
+                family=sm.families.Binomial(),
+                cov_struct=sm.cov_struct.Independence(),
+            )
+            fit = model.fit()
+        except (np.linalg.LinAlgError, ValueError) as exc:
+            res.messages.append(f"fit failed: {exc}")
+            return res
+    res.messages.extend(str(w.message) for w in caught)
+
+    ci = fit.conf_int()
+    with np.errstate(over="ignore"):
+        res.table = (
+            pd.DataFrame(
+                {
+                    "coef": fit.params,
+                    "se_robust": fit.bse,
+                    "z": fit.tvalues,
+                    "p": fit.pvalues,
+                    "odds_ratio": np.exp(fit.params),
+                    "or_lo": np.exp(ci[0]),
+                    "or_hi": np.exp(ci[1]),
+                }
+            )
+            .rename_axis("term")
+            .reset_index()
+        )
+    finite = bool(np.isfinite(res.table[["coef", "se_robust"]]).all().all())
+    # |log-odds| beyond ~10 means a cell is (quasi-)separated: estimates are not meaningful.
+    separated = bool((res.table["coef"].abs() > MAX_ABS_COEF).any())
+    if separated:
+        res.messages.append(f"|coef| > {MAX_ABS_COEF}: quasi-separation, estimates unreliable")
+    res.ok = finite and not separated
+    return res
