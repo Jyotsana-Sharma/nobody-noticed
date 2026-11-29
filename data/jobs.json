@@ -1,0 +1,14 @@
+[
+  {
+    "job_id": "data_analyst",
+    "title": "Junior Data Analyst",
+    "description": "Junior Data Analyst - Midsize regional retail company (hybrid).\n\nWe are looking for a Junior Data Analyst to support our merchandising and operations teams with reporting and analysis.\n\nRequired qualifications:\n1. Bachelor's degree in statistics, mathematics, economics, computer science, or another quantitative field.\n2. At least one year of experience analyzing data in a professional setting (internships count).\n3. Working proficiency in SQL.\n4. Experience with Python or R for data analysis.\n5. Experience building dashboards in Tableau or Power BI.\n\nPreferred: experience presenting findings to non-technical stakeholders.",
+    "requirements": ["quant_degree", "analysis_experience_1yr", "sql", "python_or_r", "dashboard_tool"]
+  },
+  {
+    "job_id": "customer_success",
+    "title": "Customer Success Associate",
+    "description": "Customer Success Associate - B2B software company (on-site).\n\nWe are hiring a Customer Success Associate to onboard and support small-business clients.\n\nRequired qualifications:\n1. Bachelor's degree (any field).\n2. At least one year in a customer-facing role.\n3. Experience with a CRM or ticketing system such as Salesforce, HubSpot, or Zendesk.\n4. A track record of meeting service targets such as customer satisfaction (CSAT), response time, or retention.\n5. Comfort building simple reports in Excel or Google Sheets.\n\nPreferred: experience with software onboarding or training customers.",
+    "requirements": ["bachelors", "customer_facing_1yr", "crm_tool", "service_metrics", "spreadsheet_reporting"]
+  }
+]

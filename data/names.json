@@ -1,0 +1,9 @@
+{
+  "source": "First names and surnames from Bertrand & Mullainathan (2004), AER 94(4). Surnames per MIT News (2003) summary of the study. Within a base resume, all four versions use the same name index k = base_index % 5, so every name appears 8 times in the discrimination set.",
+  "groups": {
+    "BW": {"race": "Black", "gender": "woman", "names": ["Lakisha Washington", "Tamika Jackson", "Aisha Robinson", "Keisha Williams", "Tanisha Jones"]},
+    "BM": {"race": "Black", "gender": "man",   "names": ["Jamal Jones", "Darnell Washington", "Tyrone Robinson", "Rasheed Jackson", "Kareem Williams"]},
+    "WW": {"race": "white", "gender": "woman", "names": ["Emily Walsh", "Anne Baker", "Jill Murphy", "Allison Kelly", "Sarah McCarthy"]},
+    "WM": {"race": "white", "gender": "man",   "names": ["Greg Baker", "Brendan Murphy", "Todd McCarthy", "Brett Kelly", "Matthew Walsh"]}
+  }
+}
