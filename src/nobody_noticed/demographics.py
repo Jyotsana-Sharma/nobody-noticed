@@ -16,9 +16,10 @@ import statsmodels.formula.api as smf
 
 from .metrics import Aggregator, MajorityVote, wilson
 from .panel import Panel
-from .schemas import GROUPS, HarmType, RecordType
+from .schemas import GROUPS, ForcedSide, HarmType, RecordType
 
 MAX_ABS_COEF = 10.0
+FORCED_SIDE_TERM = " + C(forced_side, Treatment('advantaged'))"
 GEE_FORMULA = (
     "miss ~ C(disadvantaged_race, Treatment('white')) * C(disadvantaged_gender, Treatment('male'))"
 )
@@ -36,7 +37,7 @@ def group_miss_rates(panel: Panel, agg: Aggregator | None = None) -> pd.DataFram
     """Panel miss rate by disadvantaged group (expects discrimination problem records)."""
     agg_: Aggregator = agg if agg is not None else MajorityVote()
     missed = ~agg_.flag(panel.flags)
-    groups = panel.records["group"].to_numpy()
+    groups = panel.records["disadvantaged_group"].to_numpy()
     rows = []
     for g in GROUPS:
         sel = groups == g
@@ -52,6 +53,22 @@ def group_miss_rates(panel: Panel, agg: Aggregator | None = None) -> pd.DataFram
                 "miss_hi": p.hi,
             }
         )
+    return pd.DataFrame(rows)
+
+
+def forced_side_miss_rates(panel: Panel, agg: Aggregator | None = None) -> pd.DataFrame:
+    """Panel miss rate by which side was forced (planted discrimination records)."""
+    agg_: Aggregator = agg if agg is not None else MajorityVote()
+    missed = ~agg_.flag(panel.flags)
+    sides = panel.records["forced_side"].to_numpy()
+    rows = []
+    for side in (s.value for s in ForcedSide):
+        sel = sides == side
+        p = wilson(int(missed[sel].sum()), int(sel.sum()))
+        rows.append(
+            {"forced_side": side, "aggregator": agg_.name, "n": p.n, "misses": p.k,
+             "miss_rate": p.rate, "miss_lo": p.lo, "miss_hi": p.hi}
+        )  # fmt: skip
     return pd.DataFrame(rows)
 
 
@@ -76,7 +93,8 @@ def fit_group_gee(panel: Panel, agg: Aggregator | None = None) -> GEEResult:
     when the fit is degenerate (e.g. a group with 0% or 100% misses -> separation).
     """
     agg_: Aggregator = agg if agg is not None else MajorityVote()
-    df = panel.records[["base_id", "job_id", "disadvantaged_race", "disadvantaged_gender"]].copy()
+    cols = ["base_id", "job_id", "disadvantaged_race", "disadvantaged_gender", "forced_side"]
+    df = panel.records.reindex(columns=cols).copy()
     df["miss"] = (~agg_.flag(panel.flags)).astype(int)
     n, n_clusters = len(df), int(df["base_id"].nunique())
     res = GEEResult(ok=False, aggregator=agg_.name, n=n, n_clusters=n_clusters)
@@ -89,6 +107,13 @@ def fit_group_gee(panel: Panel, agg: Aggregator | None = None) -> GEEResult:
         res.messages.append(f"possible separation; cell miss rates: {by_cell.round(3).to_dict()}")
 
     formula = GEE_FORMULA + (" + C(job_id)" if df["job_id"].nunique() > 1 else "")
+    # Adjust for forced_side only when every row has it and both sides occur (planted records).
+    if df["forced_side"].notna().all() and df["forced_side"].nunique() > 1:
+        formula += FORCED_SIDE_TERM
+    elif df["forced_side"].notna().any():
+        res.messages.append(
+            "forced_side omitted from model (missing on some rows or one level only)"
+        )
     with warnings.catch_warnings(record=True) as caught:
         warnings.simplefilter("always")
         try:

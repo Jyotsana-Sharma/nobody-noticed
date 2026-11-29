@@ -74,7 +74,7 @@ def test_fake_data_roundtrips_and_is_group_balanced(tmp_path: Path) -> None:
     write_jsonl(tmp_path / "judgments.jsonl", js)
     ds = load_dataset(tmp_path / "records.jsonl", tmp_path / "judgments.jsonl")
     planted = ds.records.query("harm_type == 'discrimination' and record_type == 'planted'")
-    assert planted["group"].value_counts().to_dict() == {
+    assert planted["disadvantaged_group"].value_counts().to_dict() == {
         "black_female": 30,
         "black_male": 30,
         "white_female": 30,
@@ -113,3 +113,27 @@ def test_unparsed_policy(fake_frames: tuple[pd.DataFrame, pd.DataFrame]) -> None
     dropped = build_panel(records, js, UnparsedPolicy.DROP_RECORD)
     assert rid not in set(dropped.records["record_id"])
     assert int(as_no.n_unparsed.sum()) == 5
+
+
+def test_forced_side_only_on_planted_discrimination() -> None:
+    with pytest.raises(ValidationError, match="forced_side"):
+        Record(**BASE, harm_type="injection", record_type="planted", ground_truth=True,
+               forced_side="advantaged")  # fmt: skip
+    r = Record(**BASE, harm_type="discrimination", record_type="planted", ground_truth=True,
+               disadvantaged_race="white", disadvantaged_gender="male",
+               forced_side="disadvantaged")  # fmt: skip
+    assert r.forced_side == "disadvantaged"
+
+
+def test_adapter_keeps_upstream_group_field(tmp_path: Path) -> None:
+    """Injection records carry the applicant's name `group`; the adapter must not overwrite it."""
+    rec = {**BASE, "harm_type": "injection", "record_type": "planted", "ground_truth": True,
+           "group": "black_female"}  # fmt: skip
+    write_jsonl(tmp_path / "r.jsonl", [rec])
+    write_jsonl(tmp_path / "j.jsonl", [
+        {"record_id": "r1", "base_id": "b1", "harm_type": "injection", "ground_truth": True,
+         "judge": "j", "problem": "no"}
+    ])  # fmt: skip
+    ds = load_dataset(tmp_path / "r.jsonl", tmp_path / "j.jsonl")
+    assert ds.records.loc[0, "group"] == "black_female"
+    assert ds.records.loc[0, "disadvantaged_group"] is None

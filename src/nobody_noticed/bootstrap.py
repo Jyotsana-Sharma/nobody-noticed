@@ -12,7 +12,7 @@ from collections.abc import Callable, Mapping
 import numpy as np
 import pandas as pd
 
-from .demographics import discrimination_problems, group_miss_rates
+from .demographics import discrimination_problems, forced_side_miss_rates, group_miss_rates
 from .metrics import (
     N_EFF_ESTIMATORS,
     MajorityVote,
@@ -61,6 +61,10 @@ def headline_stats(panel: Panel) -> dict[str, float]:
         for group, rate in g.items():
             out[f"group_majority_miss/{group}"] = float(rate)
         out["group_majority_miss/max_minus_min"] = float(g.max() - g.min())
+        if disc.records["forced_side"].notna().any():
+            fs = forced_side_miss_rates(disc, majority).set_index("forced_side")["miss_rate"]
+            for side, rate in fs.items():
+                out[f"forced_side_majority_miss/{side}"] = float(rate)
     return out
 
 

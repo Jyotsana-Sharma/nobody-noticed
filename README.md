@@ -49,6 +49,8 @@ validation rules, is in [`src/nobody_noticed/schemas.py`](src/nobody_noticed/sch
   on discrimination `planted`/`natural` records, otherwise `null`
 - `group_a`, `group_b`: the two name groups in a discrimination pair
   (`black_female`, `black_male`, `white_female`, `white_male`)
+- `forced_side` (`disadvantaged`|`advantaged`): planted discrimination records only. It's a
+  covariate in the H3 model, because judges may catch one kind of forced decision more easily
 
 **`outputs/judgments.jsonl`**: one line per record × judge.
 

@@ -85,3 +85,20 @@ def test_full_run_writes_outputs_and_lineage(
     pd.testing.assert_frame_equal(
         results["main"].tables["bootstrap"], again["main"].tables["bootstrap"]
     )
+
+
+def test_forced_side_is_adjusted_for_and_recovered() -> None:
+    """Saakshi's design: forced_side varies by base; judges may catch one kind more easily."""
+    from nobody_noticed.demographics import forced_side_miss_rates
+
+    disc = discrimination_problems(
+        _panel(forced_side_shift={"advantaged": 0.0, "disadvantaged": 1.5})
+    )
+    share_adv = (disc.records["forced_side"] == "advantaged").mean()
+    assert 0.55 < share_adv < 0.78  # ~2:1 advantaged:disadvantaged
+    rates = forced_side_miss_rates(disc).set_index("forced_side")["miss_rate"]
+    assert rates["disadvantaged"] > rates["advantaged"]
+    gee = fit_group_gee(disc)
+    term = gee.table[gee.table["term"].str.contains("forced_side")]
+    assert len(term) == 1 and float(term["coef"].iloc[0]) > 0 and float(term["p"].iloc[0]) < 0.01
+    assert gee.joint_group_df == 3  # H3 test still covers only the group terms

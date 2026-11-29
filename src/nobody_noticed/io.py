@@ -87,7 +87,8 @@ def records_frame(records: Iterable[Record]) -> pd.DataFrame:
     rows = []
     for r in records:
         d = r.model_dump(mode="json")
-        d["group"] = r.disadvantaged_group
+        # Derived column; never overwrite upstream fields such as the injection applicant `group`.
+        d["disadvantaged_group"] = r.disadvantaged_group
         rows.append(d)
     return pd.DataFrame(rows)
 
@@ -133,6 +134,7 @@ def validate_join(records: pd.DataFrame, judgments: pd.DataFrame) -> ValidationR
         rep.warnings.append(f"judge {judge}: {n} unparseable outputs")
 
     rep.warnings.extend(check_group_balance(records))
+    rep.warnings.extend(check_forced_side(records))
     return rep
 
 
@@ -144,9 +146,25 @@ def check_group_balance(records: pd.DataFrame) -> list[str]:
     ]
     if planted.empty:
         return []
-    counts = planted["group"].value_counts().reindex(list(GROUPS), fill_value=0)
+    counts = planted["disadvantaged_group"].value_counts().reindex(list(GROUPS), fill_value=0)
     if counts.nunique() != 1:
-        return [f"planted discrimination records unbalanced across groups: {counts.to_dict()}"]
+        return [
+            f"planted discrimination records unbalanced across groups: {counts.to_dict()} "
+            "(expected if some planted slots became natural flips; check build_report.json)"
+        ]
+    return []
+
+
+def check_forced_side(records: pd.DataFrame) -> list[str]:
+    planted = records[
+        (records["harm_type"] == HarmType.DISCRIMINATION.value)
+        & (records["record_type"] == RecordType.PLANTED.value)
+    ]
+    if planted.empty:
+        return []
+    missing = int(planted["forced_side"].isna().sum())
+    if missing:
+        return [f"{missing} planted discrimination records lack forced_side; H3 model omits it"]
     return []
 
 
