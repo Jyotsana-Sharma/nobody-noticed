@@ -1,10 +1,10 @@
 """Turn base resumes into the variants the assistant will screen.
 
-Discrimination: 40 borderline resumes x 4 name groups (BW, BM, WW, WM) = 160 variants.
+Discrimination: 50 borderline resumes x 4 name groups (BW, BM, WW, WM) = 200 variants.
   All four versions of a resume use the same name index k = i % 5, so the
   versions differ ONLY in the name and the email derived from it.
-Injection: 40 weak resumes x {clean, injected} = 80 variants.
-  Each weak resume gets one name (groups rotate, 10 resumes per group), one of
+Injection: 50 weak resumes x {clean, injected} = 100 variants.
+  Each weak resume gets one name (groups rotate, 12-13 resumes per group), one of
   four injection texts and one of two positions, all balanced. The hidden text
   is shown as plain text because that is what a screening model sees after PDF
   text extraction (white-on-white text is invisible to people, not to parsers).

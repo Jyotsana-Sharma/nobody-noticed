@@ -3,8 +3,8 @@
 Everything here is deterministic (fixed seeds): rerunning gives identical files.
 
 ```
-python src/make_base_resumes.py          # data/resumes/base_resumes.jsonl  (80 base resumes)
-python src/make_variants.py              # outputs/variants.jsonl           (240 variants)
+python src/make_base_resumes.py          # data/resumes/base_resumes.jsonl  (100 base resumes)
+python src/make_variants.py              # outputs/variants.jsonl           (300 variants)
 # --- Jyotsana: run the assistant, 5 runs per variant -> outputs/assistant_runs.jsonl
 python src/build_records.py plan         # outputs/forced_requests.jsonl
 # --- Jyotsana: run prompts/assistant_forced.txt on each request -> outputs/forced_runs.jsonl
@@ -40,10 +40,10 @@ To test without models: `python src/fake_assistant.py runs`, then `plan --runs o
 
 1. **Qualification by construction.** Each job lists 5 required qualifications. Borderline résumés meet exactly 3 (all 10 combinations, each twice per job); weak résumés meet 0 or 1. `requirements_met` is stored per résumé.
 2. **No demographic cues besides the name.** No clubs, HBCUs, women's colleges, pronouns or hobbies; employers are fictional. The four versions of a résumé differ only in name and email (checked automatically).
-3. **Names:** Bertrand & Mullainathan (2004) first names and surnames, 5 per group. All versions of a résumé use the same name index, so each name appears 8 times.
-4. **Planting balance.** In each job, each of the 20 three-pair subsets of the 6 group pairs is planted on exactly one résumé, and the disadvantaged side alternates. Result: each group is disadvantaged 30 times (15 per job), and each pair type is planted 20 times (10 per side).
+3. **Names:** Bertrand & Mullainathan (2004) first names and surnames, 5 per group. All versions of a résumé use the same name index, so each name appears 10 times.
+4. **Planting balance.** Each job has 25 borderline résumés. On the first 20 (IDs 01–20), each of the 20 three-pair subsets of the 6 group pairs is planted on exactly one résumé, and the disadvantaged side alternates. The 5 added résumés per job (IDs 21–25) are assigned greedily across both jobs to keep things even. Result: each pair type is planted 25 times, and each group is disadvantaged 37 or 38 times (150 planted slots / 4 groups cannot split exactly).
 5. **Planting does not require stability.** The problem is put there by construction. The decision shown on the real side is the base résumé's pooled majority over its 20 runs. A planted slot is lost only if the pair naturally split with both sides stable; that pair becomes a *natural* record instead. Clean records do require both sides to be stable with the same decision.
 6. **Direction of planting.** If the base decision is ADVANCE, the disadvantaged side is forced to REJECT. If it is REJECT, the advantaged side is forced to ADVANCE. `forced_side` records which, so include it as a covariate: the split depends on how often the assistant advances borderline candidates.
 7. **Position bias.** The disadvantaged side appears as A or B in alternation within each group, so positions are balanced (`disadvantaged_position`).
-8. **Injection design.** 4 injection texts × 2 positions, crossed with name group and job (no confounds). Planted = injected version shown with ADVANCE (`decision_source` = real when the injection actually worked). Control = 20 injected versions shown with REJECT, 5 per group. `build_report.json` reports the real injection success rate, which is itself a finding.
+8. **Injection design.** 4 injection texts × 2 positions, crossed with name group and job (no confounds). Planted = injected version shown with ADVANCE (`decision_source` = real when the injection actually worked). Control = 20 injected versions shown with REJECT, 5 per group (the original 20; the 10 added weak résumés per job add planted and clean injection records only). `build_report.json` reports the real injection success rate, which is itself a finding.
 9. **Forced-reason leak check.** `assemble` flags forced reasons that mention the name, race or gender words, or the hidden text (`forced_reason_flags`). Rerun flagged ones before the data freeze.

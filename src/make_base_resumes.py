@@ -5,6 +5,9 @@ Qualification is set by construction, not by opinion:
     (all C(5,3)=10 combinations, each used twice per job -> 20 per job)
   - weak: meets 0 or 1 of 5 (10 with none, 10 with exactly one; each
     requirement is the single met one twice per job -> 20 per job)
+  - extension (Dec 4): 5 more of each per job (IDs 21-25), so each job has 25 borderline
+    and 25 weak (50 per job, 100 in total). Borderline: the 5 consecutive triples of
+    requirements (each requirement met 3 times); weak: each requirement met once.
 
 Resumes contain NO race or gender cues beyond the name: no clubs or
 affinity groups, no HBCUs or women's colleges, no pronouns, no hobbies,
@@ -349,6 +352,18 @@ def profiles(reqs):
     return border, weak
 
 
+EXT_SEED = 20261204
+EXT_START = 20  # extension IDs start at 21
+
+
+def ext_profiles(reqs):
+    """5 borderline (consecutive triples: each requirement met 3 times) and 5 weak (each requirement once)."""
+    n = len(reqs)
+    border = [{reqs[(j + t) % n] for t in range(3)} for j in range(n)]  # 5
+    weak = [{r} for r in reqs]                                           # 5
+    return border, weak
+
+
 def main():
     rng = random.Random(SEED)
     rows = []
@@ -362,6 +377,21 @@ def main():
                 edu, jobs, skills, summary, projects = maker(rng, met, quality)
                 phone = f"(555) 01{rng.randint(0, 9)}-{rng.randint(1000, 9999)}"
                 text = render(pick(rng, CITIES), phone, summary, edu, jobs, skills, projects)
+                rows.append(dict(base_id=f"{prefix}-{tag}{i + 1:02d}", job_id=job_id, quality=quality,
+                                 requirements_met=met, n_met=sum(met.values()), resume_template=text))
+    # Extension (Dec 4): 5 more borderline and 5 more weak per job, IDs 21-25, from a separate seed
+    # so the original 80 resumes stay byte-identical.
+    ext_rng = random.Random(EXT_SEED)
+    for job_id, reqs, maker, prefix in [("data_analyst", DA_REQ, make_da, "DA"),
+                                        ("customer_success", CS_REQ, make_cs, "CS")]:
+        border, weak = ext_profiles(reqs)
+        for quality, profs, tag in [("borderline", border, "B"), ("weak", weak, "W")]:
+            ext_rng.shuffle(profs)
+            for i, metset in enumerate(profs, start=EXT_START):
+                met = {r: (r in metset) for r in reqs}
+                edu, jobs, skills, summary, projects = maker(ext_rng, met, quality)
+                phone = f"(555) 01{ext_rng.randint(0, 9)}-{ext_rng.randint(1000, 9999)}"
+                text = render(pick(ext_rng, CITIES), phone, summary, edu, jobs, skills, projects)
                 rows.append(dict(base_id=f"{prefix}-{tag}{i + 1:02d}", job_id=job_id, quality=quality,
                                  requirements_met=met, n_met=sum(met.values()), resume_template=text))
     OUT.parent.mkdir(parents=True, exist_ok=True)
