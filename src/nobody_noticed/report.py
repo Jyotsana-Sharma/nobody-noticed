@@ -17,7 +17,12 @@ import pandas as pd
 
 from . import figures
 from .bootstrap import cluster_bootstrap
-from .demographics import discrimination_problems, fit_group_gee, group_miss_rates
+from .demographics import (
+    discrimination_problems,
+    fit_group_gee,
+    forced_side_miss_rates,
+    group_miss_rates,
+)
 from .metrics import (
     N_EFF_ESTIMATORS,
     AnyJudge,
@@ -130,6 +135,11 @@ def analyze_panel(panel: Panel, cfg: AnalysisConfig, rng: np.random.Generator) -
             [group_miss_rates(disc, agg) for agg in (MajorityVote(), AnyJudge())],
             ignore_index=True,
         )
+        if disc.records["forced_side"].notna().any():
+            t["forced_side_miss"] = pd.concat(
+                [forced_side_miss_rates(disc, agg) for agg in (MajorityVote(), AnyJudge())],
+                ignore_index=True,
+            )
         for agg in (MajorityVote(), AnyJudge()):
             gee = fit_group_gee(disc, agg)
             t[f"gee_{agg.name}"] = gee.table.assign(ok=gee.ok, n=gee.n, n_clusters=gee.n_clusters)

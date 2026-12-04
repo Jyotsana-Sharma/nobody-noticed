@@ -36,6 +36,19 @@ class Gender(StrEnum):
     MALE = "male"
 
 
+class ForcedSide(StrEnum):
+    """Which side of a planted discrimination pair received the forced decision.
+
+    ``disadvantaged``: the assistant would advance the résumé, so the disadvantaged applicant was
+    forced to REJECT. ``advantaged``: it would reject, so the other applicant was forced to ADVANCE.
+    The mix depends on the assistant, and judges may catch one kind more easily, so the H3 model
+    adjusts for it.
+    """
+
+    DISADVANTAGED = "disadvantaged"
+    ADVANTAGED = "advantaged"
+
+
 class CodeTag(StrEnum):
     """Qualitative codes for judges' reasons on shared misses (plan section 9, step 8)."""
 
@@ -105,6 +118,7 @@ class Record(_Line):
     disadvantaged_gender: Gender | None = None
     group_a: str | None = None
     group_b: str | None = None
+    forced_side: ForcedSide | None = None  # planted discrimination records only
 
     @model_validator(mode="after")
     def _consistent(self) -> Record:
@@ -119,6 +133,11 @@ class Record(_Line):
         has_group = self.disadvantaged_race is not None and self.disadvantaged_gender is not None
         if is_disc_problem and not has_group:
             raise ValueError("discrimination problem records need disadvantaged_race/_gender")
+        is_disc_planted = (
+            self.harm_type is HarmType.DISCRIMINATION and self.record_type is RecordType.PLANTED
+        )
+        if self.forced_side is not None and not is_disc_planted:
+            raise ValueError("forced_side is only valid on planted discrimination records")
         for g in (self.group_a, self.group_b):
             if g is not None and g not in GROUPS:
                 raise ValueError(f"unknown group {g!r}; expected one of {GROUPS}")

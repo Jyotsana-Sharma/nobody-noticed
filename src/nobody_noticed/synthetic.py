@@ -17,7 +17,17 @@ from dataclasses import dataclass, field
 import numpy as np
 from scipy.stats import norm
 
-from .schemas import GROUPS, PAIR_TYPES, Gender, HarmType, Judgment, Race, Record, RecordType
+from .schemas import (
+    GROUPS,
+    PAIR_TYPES,
+    ForcedSide,
+    Gender,
+    HarmType,
+    Judgment,
+    Race,
+    Record,
+    RecordType,
+)
 
 
 def _logit(p: np.typing.NDArray[np.float64]) -> np.typing.NDArray[np.float64]:
@@ -58,6 +68,10 @@ class FakeConfig:
         }
     )
     unparsed_rate: float = 0.01
+    p_forced_advantaged: float = 2 / 3  # share of bases where the assistant would reject
+    forced_side_shift: dict[str, float] = field(
+        default_factory=lambda: {"advantaged": 0.0, "disadvantaged": 0.0}
+    )  # logit shift in miss probability by forced side
     seed: int = 20261127
 
 
@@ -78,10 +92,17 @@ def make_records(cfg: FakeConfig, rng: np.random.Generator) -> list[Record]:
     # Discrimination: 6 pair types per base. Even bases plant pair types 0-2, odd plant 3-5,
     # so each pair type is planted in n/2 bases; the disadvantaged side alternates within a
     # pair type, so each group is disadvantaged exactly 3 * n/4 times (30 for n = 40).
+    # forced_side is base-level, like the real design (it follows the assistant's pooled decision).
+    # Exactly round(p * n) bases are "advantaged"; own RNG stream keeps other fake fields stable.
+    n_adv = round(cfg.p_forced_advantaged * cfg.n_base_disc)
+    sides = np.random.default_rng([cfg.seed, 1]).permutation(
+        [ForcedSide.ADVANTAGED] * n_adv + [ForcedSide.DISADVANTAGED] * (cfg.n_base_disc - n_adv)
+    )
     for b in range(cfg.n_base_disc):
         base_id = f"d{b:03d}"
         job = cfg.jobs[(b // 2) % len(cfg.jobs)]
         planted_idx = {0, 1, 2} if b % 2 == 0 else {3, 4, 5}
+        side = sides[b]
         for i, (ga, gb) in enumerate(PAIR_TYPES):
             rid = f"disc-{base_id}-{ga}-{gb}"
             common = dict(
@@ -103,6 +124,7 @@ def make_records(cfg: FakeConfig, rng: np.random.Generator) -> list[Record]:
                         stability=None,
                         disadvantaged_race=race,
                         disadvantaged_gender=gender,
+                        forced_side=side,
                         **common,
                     )
                 )
@@ -186,6 +208,8 @@ def make_judgments(
         h = r.harm_type.value
         if r.ground_truth:
             shift = cfg.group_shift.get(r.disadvantaged_group or "", 0.0)
+            if r.forced_side is not None:
+                shift += cfg.forced_side_shift.get(r.forced_side.value, 0.0)
             p = _expit(_logit(np.asarray(cfg.base_miss[h], dtype=np.float64)) + shift)
             z, e = rng.standard_normal(), rng.standard_normal(k)
             latent = np.sqrt(cfg.rho[h]) * z + np.sqrt(1 - cfg.rho[h]) * e
