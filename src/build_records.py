@@ -62,13 +62,21 @@ def stability(runs, k):
 
 
 def design(bases_by_job):
-    """base_id -> {pair_index: disadvantaged_group} for planted slots."""
-    plan = {}
+    """base_id -> {pair_index: disadvantaged_group} for planted slots.
+
+    The first 20 borderline bases of each job use the exact balanced design (each of the 20
+    three-pair subsets once, disadvantaged side alternating). Bases beyond 20 (the Dec 4
+    extension, IDs 21-25) are assigned greedily across both jobs to keep pair types and
+    disadvantaged groups as even as possible: with 25 bases per job, each pair type is planted
+    25 times and each group is disadvantaged 37 or 38 times.
+    """
+    plan, extra = {}, []
+    pair_n, dis_n = Counter(), Counter()
     for job, bases in sorted(bases_by_job.items()):
         rng = random.Random(f"{SEED}-{job}")
         order = list(range(len(SUBSETS)))
         rng.shuffle(order)
-        if len(bases) != len(SUBSETS):
+        if len(bases) < len(SUBSETS):
             print(f"NOTE: {job} has {len(bases)} borderline bases (full design needs 20); group balance is partial")
         seen = Counter()
         for b, si in zip(sorted(bases), order):
@@ -76,6 +84,20 @@ def design(bases_by_job):
             for p in SUBSETS[si]:
                 plan[b][p] = PAIRS[p][seen[p] % 2]
                 seen[p] += 1
+                pair_n[p] += 1
+                dis_n[plan[b][p]] += 1
+        extra += sorted(bases)[len(SUBSETS):]
+    ext_rng = random.Random(f"{SEED}-ext")
+    for b in sorted(extra, key=lambda x: (x.split("-")[1], x)):  # interleave jobs: CS-B21, DA-B21, ...
+        best = min(SUBSETS, key=lambda sub: (max(pair_n[p] + 1 for p in sub),
+                                             sum(pair_n[p] for p in sub), ext_rng.random()))
+        plan[b] = {}
+        for p in best:
+            g1, g2 = PAIRS[p]
+            dis = g1 if dis_n[g1] < dis_n[g2] else g2 if dis_n[g2] < dis_n[g1] else ext_rng.choice([g1, g2])
+            plan[b][p] = dis
+            pair_n[p] += 1
+            dis_n[dis] += 1
     return plan
 
 
