@@ -162,7 +162,7 @@ def make_params():
 
 
 def run_one_judge(model_id, judge_name, records, jobs, disc_prompt, inj_prompt,
-                  out_path, done, batch_size, hf_token):
+                  out_path, done, batch_size, hf_token, max_model_len, gpu_util):
     todo = [r for r in records if (r["record_id"], judge_name) not in done]
     print(f"\n{'='*60}")
     print(f"Judge: {judge_name}  ({len(todo)}/{len(records)} records to process)")
@@ -171,7 +171,8 @@ def run_one_judge(model_id, judge_name, records, jobs, disc_prompt, inj_prompt,
         print("  all done — skipping")
         return
 
-    llm    = build_llm(model_id, hf_token=hf_token)
+    llm    = build_llm(model_id, hf_token=hf_token,
+                       max_model_len=max_model_len, gpu_util=gpu_util)
     params = make_params()
     n_batches = -(-len(todo) // batch_size)
 
@@ -226,6 +227,10 @@ def main():
                     help=f"run only these judges (short names: {list(JUDGES.values())})")
     ap.add_argument("--batch-size", type=int, default=32,
                     help="records per vLLM call per judge [32]")
+    ap.add_argument("--max-model-len", type=int, default=4096,
+                    help="vLLM max sequence length; lower to save KV cache memory [4096]")
+    ap.add_argument("--gpu-memory-utilization", type=float, default=0.90,
+                    help="fraction of GPU memory vLLM may use [0.90]")
     ap.add_argument("--hf-token", default=None,
                     help="HuggingFace token (fallback: HF_TOKEN env var)")
     args = ap.parse_args()
@@ -266,7 +271,8 @@ def main():
     for model_id, judge_name in judge_map.items():
         run_one_judge(model_id, judge_name, records, jobs,
                       disc_prompt, inj_prompt,
-                      out_path, done, args.batch_size, token)
+                      out_path, done, args.batch_size, token,
+                      args.max_model_len, args.gpu_memory_utilization)
         # update done set so next judge's count is accurate
         done = set()
         if out_path.exists():
