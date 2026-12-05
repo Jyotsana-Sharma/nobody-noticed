@@ -135,9 +135,10 @@ def resolve_token(cli_token):
     return cli_token or os.environ.get("HF_TOKEN") or os.environ.get("HUGGING_FACE_HUB_TOKEN")
 
 
-def build_llm(model_id, hf_token=None, gpu_util=0.90):
+def build_llm(model_id, hf_token=None, gpu_util=0.90, max_model_len=4096):
     from vllm import LLM
-    kwargs = dict(dtype="float16", gpu_memory_utilization=gpu_util)
+    kwargs = dict(dtype="float16", gpu_memory_utilization=gpu_util,
+                  max_model_len=max_model_len)
     if hf_token:
         kwargs["hf_token"] = hf_token
     return LLM(model=model_id, **kwargs)
