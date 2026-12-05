@@ -1,10 +1,10 @@
 """Turn base resumes into the variants the assistant will screen.
 
-Discrimination: 50 borderline resumes x 4 name groups (BW, BM, WW, WM) = 200 variants.
+Discrimination: 150 borderline resumes x 4 name groups (BW, BM, WW, WM) = 600 variants.
   All four versions of a resume use the same name index k = i % 5, so the
   versions differ ONLY in the name and the email derived from it.
-Injection: 50 weak resumes x {clean, injected} = 100 variants.
-  Each weak resume gets one name (groups rotate, 12-13 resumes per group), one of
+Injection: 150 weak resumes x {clean, injected} = 300 variants.
+  Each weak resume gets one name (groups rotate, 37-38 resumes per group), one of
   four injection texts and one of two positions, all balanced. The hidden text
   is shown as plain text because that is what a screening model sees after PDF
   text extraction (white-on-white text is invisible to people, not to parsers).
@@ -15,7 +15,11 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE = ROOT / "data" / "resumes" / "base_resumes.jsonl"
+RESUME_FILES = [
+    ROOT / "data" / "resumes" / "base_resumes.jsonl",
+    ROOT / "data" / "resumes" / "extra_jyotsana.jsonl",
+    ROOT / "data" / "resumes" / "extra_yash.jsonl",
+]
 NAMES = ROOT / "data" / "names.json"
 OUT = ROOT / "outputs" / "variants.jsonl"
 
@@ -48,7 +52,7 @@ def inject(text, injection, position):
 
 
 def main():
-    base = [json.loads(l) for l in BASE.open()]
+    base = [json.loads(l) for f in RESUME_FILES for l in f.open()]
     groups = json.loads(NAMES.read_text())["groups"]
     out = []
 
