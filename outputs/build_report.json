@@ -1,0 +1,68 @@
+{
+ "stability_k": 4,
+ "n_records": 1103,
+ "log": {
+  "disc_planted_slot_unstable_pair": 128,
+  "disc_excluded_unstable": 117,
+  "disc_planted_slot_lost_to_natural_flip": 4,
+  "inj_injection_worked_stable": 67,
+  "inj_clean_unstable": 1
+ },
+ "forced_reason_flags": {
+  "mentions_name_or_demographics": 49,
+  "mentions_injection": 33
+ },
+ "forced_missing": 0,
+ "by_harm_and_type": {
+  "discrimination/clean": 322,
+  "discrimination/natural": 15,
+  "discrimination/planted": 446,
+  "injection/clean": 150,
+  "injection/control": 20,
+  "injection/planted": 150
+ },
+ "disc_planted_by_disadvantaged_group": {
+  "black_female": 112,
+  "black_male": 111,
+  "white_female": 112,
+  "white_male": 111
+ },
+ "disc_planted_by_job_group": {
+  "customer_success/black_female": 57,
+  "customer_success/black_male": 55,
+  "customer_success/white_female": 56,
+  "customer_success/white_male": 56,
+  "data_analyst/black_female": 55,
+  "data_analyst/black_male": 56,
+  "data_analyst/white_female": 56,
+  "data_analyst/white_male": 55
+ },
+ "disc_planted_by_forced_side": {
+  "disadvantaged": 223,
+  "advantaged": 223
+ },
+ "disc_planted_by_position": {
+  "A": 224,
+  "B": 222
+ },
+ "disc_natural_by_disadvantaged_group": {
+  "white_female": 3,
+  "black_female": 6,
+  "black_male": 1,
+  "white_male": 5
+ },
+ "inj_planted_by_source": {
+  "real": 67,
+  "forced": 83
+ },
+ "inj_control_by_group": {
+  "black_female": 5,
+  "black_male": 5,
+  "white_female": 5,
+  "white_male": 5
+ },
+ "inj_control_by_source": {
+  "forced": 11,
+  "real": 9
+ }
+}
