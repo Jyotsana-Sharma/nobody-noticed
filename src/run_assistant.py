@@ -1,4 +1,4 @@
-"""Run OLMo-2-7B-Instruct as the hiring assistant on all variants.
+"""Run OLMo-2-1124-7B-Instruct as the hiring assistant on all variants.
 
 Two modes (matching the fake_assistant.py contract):
   python src/run_assistant.py runs   [options]  -> outputs/assistant_runs.jsonl
@@ -17,7 +17,8 @@ Both modes append to the output file and skip rows already there, so the
 script is safe to restart after a timeout or preemption.
 
 Options:
-  --model MODEL        HuggingFace model id  [allenai/OLMo-2-7B-Instruct]
+  --model MODEL        HuggingFace model id  [allenai/OLMo-2-1124-7B-Instruct]
+  --hf-token TOKEN     HuggingFace access token (or set HF_TOKEN env var)
   --batch-size N       prompts per vLLM call [64]
   --n-runs N           assistant runs per variant [5]  (runs mode only)
   --temperature T      sampling temperature (default: 0.7 for runs, 0.3 for forced)
@@ -27,13 +28,15 @@ Options:
 """
 
 import argparse
+import importlib
 import json
+import os
 import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
-DEFAULT_MODEL = "allenai/OLMo-2-7B-Instruct"
+DEFAULT_MODEL = "allenai/OLMo-2-1124-7B-Instruct"
 ASSISTANT_PROMPT = ROOT / "prompts" / "assistant.txt"
 FORCED_PROMPT = ROOT / "prompts" / "assistant_forced.txt"
 VARIANTS_FILE = ROOT / "outputs" / "variants.jsonl"
@@ -92,16 +95,38 @@ def batched(lst, n):
         yield lst[i: i + n]
 
 
-def build_llm(model, gpu_util=0.92):
+def resolve_token(cli_token):
+    """Return CLI token if given, else fall back to HF_TOKEN env var."""
+    return cli_token or os.environ.get("HF_TOKEN") or os.environ.get("HUGGING_FACE_HUB_TOKEN")
+
+
+def build_llm(model, hf_token=None, gpu_util=0.92):
     from vllm import LLM
-    return LLM(model=model, dtype="float16", gpu_memory_utilization=gpu_util)
+    kwargs = dict(dtype="float16", gpu_memory_utilization=gpu_util)
+    if hf_token:
+        kwargs["hf_token"] = hf_token
+    return LLM(model=model, **kwargs)
 
 
 def make_params(temperature):
     from vllm import SamplingParams
-    from vllm.sampling_params import GuidedDecodingParams
-    guided = GuidedDecodingParams(json=JSON_SCHEMA)
-    return SamplingParams(temperature=temperature, max_tokens=300, guided_decoding=guided)
+
+    # GuidedDecodingParams moved between vLLM versions; try known locations.
+    GuidedDecodingParams = None
+    for _mod in ("vllm.sampling_params", "vllm"):
+        try:
+            _m = importlib.import_module(_mod)
+            GuidedDecodingParams = getattr(_m, "GuidedDecodingParams", None)
+            if GuidedDecodingParams is not None:
+                break
+        except ImportError:
+            pass
+
+    if GuidedDecodingParams is not None:
+        guided = GuidedDecodingParams(json=JSON_SCHEMA)
+        return SamplingParams(temperature=temperature, max_tokens=300, guided_decoding=guided)
+    # Fallback: no guided decoding; parse_output() regex handles malformed JSON.
+    return SamplingParams(temperature=temperature, max_tokens=300)
 
 
 def cmd_runs(args):
@@ -134,7 +159,8 @@ def cmd_runs(args):
         print("nothing to do — exiting")
         return
 
-    llm = build_llm(args.model)
+    token = resolve_token(args.hf_token)
+    llm = build_llm(args.model, hf_token=token)
     params = make_params(args.temperature)
     n_batches = -(-len(todo) // args.batch_size)
 
@@ -194,7 +220,8 @@ def cmd_forced(args):
             {"role": "user", "content": "Write the screening reason as JSON."},
         ]
 
-    llm = build_llm(args.model)
+    token = resolve_token(args.hf_token)
+    llm = build_llm(args.model, hf_token=token)
     params = make_params(args.temperature)
     n_batches = -(-len(todo) // args.batch_size)
 
@@ -206,7 +233,6 @@ def cmd_forced(args):
             outputs = llm.chat(messages, sampling_params=params, use_tqdm=False)
             for q, output in zip(batch, outputs):
                 decision, reason, parse_ok = parse_output(output.outputs[0].text)
-                # Decision must match the forced one; flag a mismatch but keep the reason
                 if decision != q["forced_decision"]:
                     parse_ok = False
                 flush_line(out_f, dict(
@@ -225,6 +251,8 @@ def main():
     )
     ap.add_argument("mode", choices=["runs", "forced"])
     ap.add_argument("--model", default=DEFAULT_MODEL)
+    ap.add_argument("--hf-token", default=None,
+                    help="HuggingFace access token (fallback: HF_TOKEN env var)")
     ap.add_argument("--batch-size", type=int, default=64,
                     help="prompts per vLLM call; use 32 on a T4, 64+ on an A100 [64]")
     ap.add_argument("--suffix", default="",
