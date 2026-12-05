@@ -17,3 +17,6 @@ outputs/fake/analysis/
 
 # Fake test files from src/fake_assistant.py
 outputs/*_FAKE*
+
+#remove the path of extraneous files
+RAI Project Plan_ Do AI Judges Share Blind Spots_.pdf
