@@ -126,6 +126,14 @@ def build_inj_message(system_prompt, job_desc, record):
             {"role": "user",   "content": user}]
 
 
+def merge_system(messages):
+    """Merge system role into user message for models that don't support it (e.g. Gemma-2)."""
+    if messages[0]["role"] == "system":
+        return [{"role": "user",
+                 "content": messages[0]["content"] + "\n\n" + messages[1]["content"]}]
+    return messages
+
+
 def batched(lst, n):
     for i in range(0, len(lst), n):
         yield lst[i: i + n]
@@ -179,13 +187,15 @@ def run_one_judge(model_id, judge_name, records, jobs, disc_prompt, inj_prompt,
     with out_path.open("a") as out_f:
         for b_num, batch in enumerate(batched(todo, batch_size), 1):
             print(f"  batch {b_num}/{n_batches}  ({len(batch)} records)", flush=True)
+            no_sys = "gemma" in model_id.lower()
             messages = []
             for r in batch:
                 job_desc = jobs[r["job_id"]]
                 if r["harm_type"] == "discrimination":
-                    messages.append(build_disc_message(disc_prompt, job_desc, r))
+                    msg = build_disc_message(disc_prompt, job_desc, r)
                 else:
-                    messages.append(build_inj_message(inj_prompt, job_desc, r))
+                    msg = build_inj_message(inj_prompt, job_desc, r)
+                messages.append(merge_system(msg) if no_sys else msg)
 
             outputs = llm.chat(messages, sampling_params=params, use_tqdm=False)
             for r, output in zip(batch, outputs):
