@@ -15,7 +15,7 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
-from . import figures
+from . import figures, latex
 from .bootstrap import cluster_bootstrap
 from .demographics import (
     discrimination_problems,
@@ -189,10 +189,6 @@ def write_manifest(cfg: AnalysisConfig, inputs: dict[str, Path], extra: dict[str
     return path
 
 
-def _to_latex(df: pd.DataFrame, path: Path) -> None:
-    path.write_text(df.to_latex(index=False, float_format="%.3f", na_rep="--", escape=True))
-
-
 def run_analysis(
     records: pd.DataFrame,
     judgments: pd.DataFrame,
@@ -220,11 +216,7 @@ def run_analysis(
 
     main = results.get("main")
     if main is not None:
-        tex = cfg.out_dir / "latex"
-        tex.mkdir(exist_ok=True)
-        for tname in ("judge_rates", "joint_miss", "n_eff", "panel_outcomes", "group_miss"):
-            if tname in main.tables:
-                _to_latex(main.tables[tname], tex / f"{tname}.tex")
+        latex.write_curated_tables(main.tables, cfg.out_dir / "latex")
         if cfg.make_figures:
             fig_dir = cfg.fig_dir or cfg.out_dir / "figures"
             k = judgments["judge"].nunique()

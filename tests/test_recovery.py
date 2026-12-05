@@ -72,6 +72,12 @@ def test_full_run_writes_outputs_and_lineage(
     assert set(results) == {"main", "natural_only", "strict_5of5"}
     for f in ("judge_rates", "joint_miss", "n_eff", "panel_outcomes", "group_miss", "bootstrap"):
         assert (tmp_path / "out" / "main" / f"{f}.csv").exists()
+    for f in ("judge_rates", "joint_miss", "n_eff", "panel_outcomes", "group_miss", "gee_majority"):
+        tex_path = tmp_path / "out" / "latex" / f"{f}.tex"
+        assert tex_path.exists()
+        tex = tex_path.read_text()
+        assert r"\toprule" in tex and r"\bottomrule" in tex
+        assert "miss_lo" not in tex and "hidden_per_100" not in tex
     assert len(list((tmp_path / "out" / "figures").glob("*.pdf"))) == 4
     manifest = json.loads((tmp_path / "out" / "run_manifest.json").read_text())
     assert manifest["config"]["seed"] == 20261127
