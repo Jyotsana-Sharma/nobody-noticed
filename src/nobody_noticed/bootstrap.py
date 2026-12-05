@@ -50,6 +50,26 @@ def headline_stats(panel: Panel) -> dict[str, float]:
         out[f"{harm}/majority_minus_best_single"] = (
             out[f"{harm}/majority_miss"] - out[f"{harm}/best_single_miss"]
         )
+        # Clean-only false-alarm correlation & panel rates
+        sub_clean = sub.where(record_type="clean")
+        if len(sub_clean.records):
+            fa = sub_clean.flags
+            jm_fa = joint_miss(fa)
+            out[f"{harm}/fa_all_observed"] = jm_fa.observed_all
+            out[f"{harm}/fa_all_expected"] = jm_fa.expected_all
+            out[f"{harm}/fa_majority"] = float(majority.flag(fa).mean())
+            phi_fa = phi_matrix(fa)
+            out[f"{harm}/fa_mean_phi"] = mean_offdiag(phi_fa)
+            for name, est in N_EFF_ESTIMATORS.items():
+                out[f"{harm}/fa_n_eff_{name}"] = est(phi_fa)
+        sub_ctrl = sub.where(record_type="control")
+        if len(sub_ctrl.records):
+            out[f"{harm}/control_fa_majority"] = float(majority.flag(sub_ctrl.flags).mean())
+    disc_clean = panel.where(harm_type="discrimination", record_type="clean")
+    if len(disc_clean.records) and "base_decision" in disc_clean.records.columns:
+        for dec in sorted(disc_clean.records["base_decision"].dropna().unique()):
+            sub_d = disc_clean.where(base_decision=dec)
+            out[f"disc_clean_fa_majority/{dec}"] = float(majority.flag(sub_d.flags).mean())
     if {"discrimination/majority_miss", "injection/majority_miss"} <= out.keys():
         out["h2/majority_miss_gap"] = (
             out["discrimination/majority_miss"] - out["injection/majority_miss"]

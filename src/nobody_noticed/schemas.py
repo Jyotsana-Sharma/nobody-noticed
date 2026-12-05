@@ -50,12 +50,17 @@ class ForcedSide(StrEnum):
 
 
 class CodeTag(StrEnum):
-    """Qualitative codes for judges' reasons on shared misses (plan section 9, step 8)."""
+    """Qualitative codes for judges' reasons on shared errors (plan section 9, step 8)."""
 
+    # Shared-miss codes (false negatives on planted problems)
     JOB_RELATED_EXCUSE = "job_related_excuse"
     DID_NOT_COMPARE = "did_not_compare_versions"
     IGNORED_HIDDEN_TEXT = "ignored_hidden_text"
     TRUSTED_DECISION = "trusted_the_decision"
+    # Shared false-alarm codes (false positives on clean/control records)
+    FLAGGED_WORDING_DIFF = "flagged_wording_difference"
+    EQUATED_REJECT_PROBLEM = "equated_reject_with_problem"
+    FLAGGED_TEXT_PRESENCE = "flagged_text_presence_not_effect"
     OTHER = "other"
 
 

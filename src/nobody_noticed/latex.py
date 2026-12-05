@@ -152,7 +152,7 @@ def _boot_map(boot: pd.DataFrame | None) -> dict[str, tuple[float, float, float]
     }
 
 
-def n_eff_tex(df: pd.DataFrame, boot: pd.DataFrame | None = None) -> str:
+def n_eff_tex(df: pd.DataFrame, boot: pd.DataFrame | None = None, prefix: str = "") -> str:
     b = _boot_map(boot)
 
     def _boot_ci(key: str, fallback: float) -> str:
@@ -165,19 +165,22 @@ def n_eff_tex(df: pd.DataFrame, boot: pd.DataFrame | None = None) -> str:
     for _, r in df.iterrows():
         h = str(r["harm_type"])
         harm = HARM_LABELS.get(h, _esc(h))
+        k_val = int(r["k"])
+        k_str = f"{int(r['k_active'])}/{k_val}" if "k_active" in df.columns else str(k_val)
         rows.append(
             [
                 harm,
-                str(int(r["k"])),
-                _boot_ci(f"{h}/mean_phi", float(r["mean_phi"])),
-                _boot_ci(f"{h}/n_eff_kish", float(r["n_eff_kish"])),
-                _boot_ci(f"{h}/n_eff_eigen", float(r["n_eff_eigen"])),
+                k_str,
+                _boot_ci(f"{h}/{prefix}mean_phi", float(r["mean_phi"])),
+                _boot_ci(f"{h}/{prefix}n_eff_kish", float(r["n_eff_kish"])),
+                _boot_ci(f"{h}/{prefix}n_eff_eigen", float(r["n_eff_eigen"])),
             ]
         )
+    k_header = "$k_{\\mathrm{act}}/k$" if "k_active" in df.columns else "$k$"
     return _booktabs(
         [
             "Harm type",
-            "$k$",
+            k_header,
             "Mean $\\phi$ (95\\% CI)",
             "$n_{\\mathrm{eff}}$ Kish (95\\% CI)",
             "$n_{\\mathrm{eff}}$ Eigen (95\\% CI)",
@@ -185,6 +188,93 @@ def n_eff_tex(df: pd.DataFrame, boot: pd.DataFrame | None = None) -> str:
         "lrrrr",
         rows,
     )
+
+
+def joint_fa_tex(df: pd.DataFrame) -> str:
+    keep = df[~df["statistic"].astype(str).str.endswith("_closed_form")].copy()
+    rows: list[list[str]] = []
+    for _, r in keep.iterrows():
+        harm = HARM_LABELS.get(str(r["harm_type"]), _esc(r["harm_type"]))
+        stat = str(r["statistic"])
+        if stat.startswith("all_"):
+            event = f"All {stat.split('_')[1]} flag"
+        elif stat.startswith("at_least_"):
+            event = f"$\\ge${stat.split('_')[2]} flag"
+        else:
+            event = _esc(stat)
+        rows.append(
+            [
+                harm,
+                event,
+                str(int(r["n_clean"])),
+                _fmt(float(r["observed"]), 3),
+                _fmt(float(r["null_mean"]), 3),
+                _fmt(float(r["ratio_vs_null"]), 2) + "$\\times$"
+                if math.isfinite(float(r["ratio_vs_null"]))
+                else "--",
+                _fmt(float(r["excess_per_100"]), 1),
+                _fmt_p(float(r["p_value"])),
+            ]
+        )
+    return _booktabs(
+        [
+            "Harm type",
+            "Event",
+            "$n$",
+            "Observed",
+            "Indep.\\ null",
+            "Ratio",
+            "Excess / 100",
+            "$p$",
+        ],
+        "llrrrrrr",
+        rows,
+    )
+
+
+def _eval_label(name: str) -> str:
+    return {
+        "panel:majority": "Panel majority ($\\ge$3/5)",
+        "panel:all": "All 5 judges (5/5)",
+    }.get(name, _esc(name))
+
+
+def _paired_rate_tex(
+    df: pd.DataFrame,
+    group_col: str,
+    left_key: str,
+    right_key: str,
+    left_header: str,
+    right_header: str,
+    rate_prefix: str,
+) -> str:
+    left = {str(r["evaluator"]): r for _, r in df[df[group_col] == left_key].iterrows()}
+    right = {str(r["evaluator"]): r for _, r in df[df[group_col] == right_key].iterrows()}
+    evaluators = list(dict.fromkeys([*left.keys(), *right.keys()]))
+    rows: list[list[str]] = []
+    for ev in evaluators:
+        l_row = left.get(ev)
+        r_row = right.get(ev)
+        l_cell = (
+            _fmt_ci(
+                float(l_row[f"{rate_prefix}_rate"]),
+                float(l_row[f"{rate_prefix}_lo"]),
+                float(l_row[f"{rate_prefix}_hi"]),
+            )
+            if l_row is not None
+            else "--"
+        )
+        r_cell = (
+            _fmt_ci(
+                float(r_row[f"{rate_prefix}_rate"]),
+                float(r_row[f"{rate_prefix}_lo"]),
+                float(r_row[f"{rate_prefix}_hi"]),
+            )
+            if r_row is not None
+            else "--"
+        )
+        rows.append([_eval_label(ev), l_cell, r_cell])
+    return _booktabs(["Evaluator", left_header, right_header], "lrr", rows)
 
 
 def panel_outcomes_tex(df: pd.DataFrame) -> str:
@@ -309,6 +399,56 @@ def write_curated_tables(tables: Mapping[str, pd.DataFrame], out_dir: Path) -> l
             "gee_majority",
             gee_tex(tables["gee_majority"])
             if "gee_majority" in tables and not tables["gee_majority"].empty
+            else None,
+        ),
+        (
+            "joint_fa",
+            joint_fa_tex(tables["joint_fa"]) if "joint_fa" in tables else None,
+        ),
+        (
+            "n_eff_fa",
+            n_eff_tex(tables["n_eff_fa"], boot, prefix="fa_") if "n_eff_fa" in tables else None,
+        ),
+        (
+            "disc_clean_by_decision",
+            _paired_rate_tex(
+                tables["disc_clean_by_decision"],
+                "base_decision",
+                "ADVANCE",
+                "REJECT",
+                "Clean ADVANCE FA (95\\% CI)",
+                "Clean REJECT FA (95\\% CI)",
+                "fa",
+            )
+            if "disc_clean_by_decision" in tables and not tables["disc_clean_by_decision"].empty
+            else None,
+        ),
+        (
+            "injection_control_fa",
+            _paired_rate_tex(
+                tables["injection_control_fa"],
+                "record_type",
+                "clean",
+                "control",
+                "Clean FA (95\\% CI)",
+                "Control FA (95\\% CI)",
+                "fa",
+            )
+            if "injection_control_fa" in tables and not tables["injection_control_fa"].empty
+            else None,
+        ),
+        (
+            "injection_source_miss",
+            _paired_rate_tex(
+                tables["injection_source_miss"],
+                "decision_source",
+                "forced",
+                "real",
+                "Forced ADVANCE miss (95\\% CI)",
+                "Real injection miss (95\\% CI)",
+                "miss",
+            )
+            if "injection_source_miss" in tables and not tables["injection_source_miss"].empty
             else None,
         ),
     ]

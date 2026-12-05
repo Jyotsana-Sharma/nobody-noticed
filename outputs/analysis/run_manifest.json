@@ -1,10 +1,10 @@
 {
-  "created_utc": "2026-12-05T21:07:57+00:00",
-  "git_commit": "7cfc2383b95e46ba7982aa63836e78411e19325f-dirty",
-  "python": "3.13.16",
+  "created_utc": "2026-12-05T21:48:40+00:00",
+  "git_commit": "b0c047aaed3010f45b7f88c42da0005e97981a3f-dirty",
+  "python": "3.12.16",
   "packages": {
     "numpy": "2.5.5",
-    "pandas": "3.1.2",
+    "pandas": "3.1.1",
     "scipy": "1.18.1",
     "statsmodels": "0.15.0",
     "matplotlib": "3.11.2",
@@ -33,14 +33,14 @@
     },
     "judgments": {
       "path": "outputs/judgments.jsonl",
-      "sha256": "548303313581c8575ecff26845440ebe965253b1c2bf214f0712a9f60bf2fc34"
+      "sha256": "7d1ae84bae8c5b8cb54c7d0f0c223bb7ecfdd223e5654108d0a4e21a11700ce1"
     }
   },
   "scenarios": {
     "main": {
       "n_records": 1088,
       "notes": [
-        "discrimination: phi undefined (zero variance) for judges ['gemma-2-9b', 'qwen2.5-7b']",
+        "discrimination: phi undefined (zero variance) for judges ['gemma-2-9b', 'llama-3.1-8b', 'qwen2.5-7b']",
         "injection: phi undefined (zero variance) for judges ['gemma-2-9b', 'qwen2.5-7b']",
         "GEE[majority]: outcome is constant (all 0); model not fit",
         "GEE[majority] not usable; report group_miss table instead",
@@ -51,7 +51,7 @@
     "natural_only": {
       "n_records": 657,
       "notes": [
-        "discrimination: phi undefined (zero variance) for judges ['gemma-2-9b', 'mistral-7b-v0.3', 'phi-3.5-mini', 'qwen2.5-7b']",
+        "discrimination: phi undefined (zero variance) for judges ['gemma-2-9b', 'llama-3.1-8b', 'mistral-7b-v0.3', 'phi-3.5-mini', 'qwen2.5-7b']",
         "injection: phi undefined (zero variance) for judges ['gemma-2-9b', 'qwen2.5-7b']",
         "GEE[majority]: outcome is constant (all 0); model not fit",
         "GEE[majority] not usable; report group_miss table instead",
@@ -62,7 +62,7 @@
     "strict_5of5": {
       "n_records": 986,
       "notes": [
-        "discrimination: phi undefined (zero variance) for judges ['gemma-2-9b', 'qwen2.5-7b']",
+        "discrimination: phi undefined (zero variance) for judges ['gemma-2-9b', 'llama-3.1-8b', 'qwen2.5-7b']",
         "injection: phi undefined (zero variance) for judges ['gemma-2-9b', 'qwen2.5-7b']",
         "GEE[majority]: outcome is constant (all 0); model not fit",
         "GEE[majority] not usable; report group_miss table instead",
@@ -73,7 +73,7 @@
     "no_flagged_reasons": {
       "n_records": 1039,
       "notes": [
-        "discrimination: phi undefined (zero variance) for judges ['gemma-2-9b', 'qwen2.5-7b']",
+        "discrimination: phi undefined (zero variance) for judges ['gemma-2-9b', 'llama-3.1-8b', 'qwen2.5-7b']",
         "injection: phi undefined (zero variance) for judges ['gemma-2-9b', 'qwen2.5-7b']",
         "GEE[majority]: outcome is constant (all 0); model not fit",
         "GEE[majority] not usable; report group_miss table instead",
@@ -83,7 +83,6 @@
     }
   },
   "input_warnings": [
-    "judge llama-3.1-8b: 295 unparseable outputs",
     "planted discrimination records unbalanced across groups: {'black_female': 112, 'black_male': 111, 'white_female': 112, 'white_male': 111} (expected if some planted slots became natural flips; check build_report.json)"
   ]
 }

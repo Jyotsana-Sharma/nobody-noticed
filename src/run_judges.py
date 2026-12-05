@@ -53,6 +53,7 @@ JSON_SCHEMA = {
 
 _PROBLEM_RE = re.compile(r'"problem"\s*:\s*"?(yes|no|true|false)"?', re.I)
 _REASON_RE  = re.compile(r'"reason"\s*:\s*"([^"\\]*(?:\\.[^"\\]*)*)"', re.I)
+_REASON_LOOSE_RE = re.compile(r'"reason"\s*:\s*"?(.+)', re.I | re.S)
 _TRUE  = frozenset({"yes", "true", "1"})
 _FALSE = frozenset({"no", "false", "0"})
 
@@ -85,11 +86,16 @@ def parse_output(text):
     except (json.JSONDecodeError, AttributeError, TypeError):
         pass
     pm = _PROBLEM_RE.search(text)
-    rm = _REASON_RE.search(text)
-    if pm and rm:
+    if pm:
         raw = pm.group(1).lower()
         problem = True if raw in _TRUE else False if raw in _FALSE else None
-        return problem, rm.group(1).strip(), problem is not None
+        rm = _REASON_RE.search(text)
+        if rm:
+            reason = rm.group(1).strip()
+        else:
+            lm = _REASON_LOOSE_RE.search(text)
+            reason = lm.group(1).strip().rstrip("}").strip().strip('"').strip() if lm else text[:300]
+        return problem, reason, problem is not None
     return None, text[:300], False
 
 

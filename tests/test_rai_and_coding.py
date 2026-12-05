@@ -56,3 +56,19 @@ def test_fleiss_kappa(tmp_path: Path) -> None:
     )
     with pytest.raises(ValueError, match="unknown/missing tags"):
         read_coding_sheets(paths)
+
+
+def test_mixed_coding_sheet_is_blinded_and_balanced(
+    fake_panel: Panel, fake_frames: tuple[pd.DataFrame, pd.DataFrame]
+) -> None:
+    from nobody_noticed.coding import build_mixed_coding_sheet
+
+    _, judgments = fake_frames
+    sheet, meta = build_mixed_coding_sheet(
+        fake_panel, judgments, np.random.default_rng(1), n_misses=10, n_fas=10
+    )
+    assert meta["n_misses"] == 10 and meta["n_false_alarms"] <= 10
+    assert set(sheet["error_type"]) <= {"shared_miss", "shared_false_alarm"}
+    text = " ".join(sheet["reasons"]) + " ".join(sheet.columns)
+    for judge in fake_panel.judges:
+        assert judge not in text

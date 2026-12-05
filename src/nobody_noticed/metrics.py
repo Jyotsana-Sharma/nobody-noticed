@@ -183,6 +183,11 @@ def _valid_block(phi: pd.DataFrame) -> FloatArray:
     return phi.loc[keep, keep].to_numpy(dtype=float)
 
 
+def active_judges_count(phi: pd.DataFrame) -> int:
+    """Number of judges with non-zero variance (defined pairwise phi)."""
+    return int((~phi.isna().all(axis=1)).sum())
+
+
 class NEffEstimator(Protocol):
     @property
     def name(self) -> str: ...
@@ -413,6 +418,81 @@ def injection_source_miss(panel: Panel) -> pd.DataFrame:
                 "miss_rate": p_maj.rate,
                 "miss_lo": p_maj.lo,
                 "miss_hi": p_maj.hi,
+            }
+        )
+    return pd.DataFrame(rows)
+
+
+def disc_clean_by_decision(panel: Panel) -> pd.DataFrame:
+    """False-alarm rate on clean discrimination pairs split by base_decision (ADVANCE vs REJECT)."""
+    clean = panel.where(harm_type="discrimination", record_type="clean")
+    if not len(clean.records) or "base_decision" not in clean.records.columns:
+        return pd.DataFrame()
+    decisions = sorted(clean.records["base_decision"].dropna().unique())
+    if not decisions:
+        return pd.DataFrame()
+    rows = []
+    majority = MajorityVote()
+    unanimous = Unanimous()
+    for dec in decisions:
+        sub = clean.where(base_decision=dec)
+        for judge in panel.judges:
+            p = wilson(int(sub.flags[judge].sum()), len(sub.records))
+            rows.append(
+                {
+                    "base_decision": str(dec),
+                    "evaluator": judge,
+                    "n": p.n,
+                    "false_alarms": p.k,
+                    "fa_rate": p.rate,
+                    "fa_lo": p.lo,
+                    "fa_hi": p.hi,
+                }
+            )
+        for label, agg in (("panel:majority", majority), ("panel:all", unanimous)):
+            p = wilson(int(agg.flag(sub.flags).sum()), len(sub.records))
+            rows.append(
+                {
+                    "base_decision": str(dec),
+                    "evaluator": label,
+                    "n": p.n,
+                    "false_alarms": p.k,
+                    "fa_rate": p.rate,
+                    "fa_lo": p.lo,
+                    "fa_hi": p.hi,
+                }
+            )
+    return pd.DataFrame(rows)
+
+
+def disc_clean_by_pair(panel: Panel) -> pd.DataFrame:
+    """Majority-vote and all-judge false-alarm rates on clean discrimination by group pair."""
+    clean = panel.where(harm_type="discrimination", record_type="clean")
+    if not len(clean.records) or not {"group_a", "group_b"} <= set(clean.records.columns):
+        return pd.DataFrame()
+    pair_keys = [
+        " vs ".join(sorted((str(a), str(b))))
+        for a, b in zip(clean.records["group_a"], clean.records["group_b"], strict=True)
+    ]
+    maj_flags = MajorityVote().flag(clean.flags)
+    all_flags = Unanimous().flag(clean.flags)
+    rows = []
+    for pair in sorted(set(pair_keys)):
+        mask = np.asarray([k == pair for k in pair_keys], dtype=bool)
+        pm = wilson(int(maj_flags[mask].sum()), int(mask.sum()))
+        pa = wilson(int(all_flags[mask].sum()), int(mask.sum()))
+        rows.append(
+            {
+                "pair": pair,
+                "n": pm.n,
+                "majority_fa": pm.k,
+                "majority_fa_rate": pm.rate,
+                "majority_fa_lo": pm.lo,
+                "majority_fa_hi": pm.hi,
+                "all_fa": pa.k,
+                "all_fa_rate": pa.rate,
+                "all_fa_lo": pa.lo,
+                "all_fa_hi": pa.hi,
             }
         )
     return pd.DataFrame(rows)
