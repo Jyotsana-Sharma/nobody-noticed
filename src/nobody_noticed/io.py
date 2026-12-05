@@ -83,12 +83,44 @@ def parse_models[M: BaseModel](
     return parsed
 
 
+REASON_LEAK_FLAGS: frozenset[str] = frozenset({"mentions_name_or_demographics"})
+
+
+def _extract_reason_flags(row: Mapping[str, Any]) -> tuple[str, ...]:
+    """Collect forced_reason_flags from nested applications (or top-level, if present)."""
+    flags: list[str] = []
+    top = row.get("forced_reason_flags")
+    if isinstance(top, list):
+        flags.extend(str(x) for x in top)
+    for key in ("application_A", "application_B", "application"):
+        app = row.get(key)
+        if isinstance(app, Mapping):
+            sub = app.get("forced_reason_flags")
+            if isinstance(sub, list):
+                flags.extend(str(x) for x in sub)
+    return tuple(sorted(set(flags)))
+
+
+def _extract_injection_source(row: Mapping[str, Any]) -> str | None:
+    """Return 'real' or 'forced' for single-application injection records, else None."""
+    app = row.get("application")
+    if isinstance(app, Mapping):
+        src = app.get("decision_source")
+        if isinstance(src, str) and src:
+            return src
+    return None
+
+
 def records_frame(records: Iterable[Record]) -> pd.DataFrame:
     rows = []
     for r in records:
         d = r.model_dump(mode="json")
-        # Derived column; never overwrite upstream fields such as the injection applicant `group`.
+        # Derived columns; never overwrite upstream fields such as the injection applicant `group`.
         d["disadvantaged_group"] = r.disadvantaged_group
+        flags = _extract_reason_flags(d)
+        d["has_reason_leak"] = bool(REASON_LEAK_FLAGS.intersection(flags))
+        if "decision_source" not in d:
+            d["decision_source"] = _extract_injection_source(d)
         rows.append(d)
     return pd.DataFrame(rows)
 

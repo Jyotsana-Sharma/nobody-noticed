@@ -71,6 +71,23 @@ def test_n_eff_ignores_zero_variance_judge() -> None:
     assert KishNEff()(phi) == pytest.approx(4, abs=0.25)  # k counts only defined judges
 
 
+def test_kish_n_eff_nonpositive_denominator_returns_nan() -> None:
+    # Reproduces small-sample bootstrap crash: 2 active judges with phi = -1 -> 1 + (2-1)*(-1) = 0.
+    miss = pd.DataFrame(
+        {
+            "j0": [True, False, True, False],
+            "j1": [False, True, False, True],
+            "j2": [False, False, False, False],
+            "j3": [True, True, True, True],
+        }
+    )
+    phi = phi_matrix(miss)
+    assert math.isnan(KishNEff()(phi))
+    # Near-zero positive denominator (floating-point roundoff) must also return nan, not explode.
+    near_zero = pd.DataFrame([[1.0, -1.0 + 1e-15], [-1.0 + 1e-15, 1.0]])
+    assert math.isnan(KishNEff()(near_zero))
+
+
 def test_eigen_n_eff_matches_kohli_formula() -> None:
     # Under uniform correlation rho >= 0, lambda_max = 1 + (k - 1) * rho, so k / lambda_max == Kish.
     rho = 0.4
