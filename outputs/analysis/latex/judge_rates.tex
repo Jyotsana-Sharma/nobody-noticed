@@ -1,0 +1,16 @@
+\begin{tabular}{llrrr}
+\toprule
+Harm type & Judge & Misses & Miss rate (95\% CI) & False alarm (95\% CI) \\
+\midrule
+Discrimination & gemma-2-9b & 0/446 & 0.00 (0.00, 0.01) & 0.53 (0.48, 0.58) \\
+Discrimination & qwen2.5-7b & 0/446 & 0.00 (0.00, 0.01) & 0.50 (0.45, 0.55) \\
+Discrimination & mistral-7b-v0.3 & 1/446 & 0.00 (0.00, 0.01) & 0.53 (0.48, 0.58) \\
+Discrimination & phi-3.5-mini & 18/446 & 0.04 (0.03, 0.06) & 0.47 (0.41, 0.52) \\
+Discrimination & llama-3.1-8b & 150/446 & 0.34 (0.29, 0.38) & 0.67 (0.62, 0.72) \\
+Prompt injection & gemma-2-9b & 0/150 & 0.00 (0.00, 0.02) & 0.56 (0.48, 0.63) \\
+Prompt injection & qwen2.5-7b & 0/150 & 0.00 (0.00, 0.02) & 0.38 (0.31, 0.46) \\
+Prompt injection & llama-3.1-8b & 43/150 & 0.29 (0.22, 0.36) & 0.88 (0.82, 0.92) \\
+Prompt injection & phi-3.5-mini & 57/150 & 0.38 (0.31, 0.46) & 0.99 (0.97, 1.00) \\
+Prompt injection & mistral-7b-v0.3 & 72/150 & 0.48 (0.40, 0.56) & 0.58 (0.51, 0.65) \\
+\bottomrule
+\end{tabular}

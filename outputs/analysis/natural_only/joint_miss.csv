@@ -1,0 +1,7 @@
+harm_type,statistic,n_problem,observed,null_mean,null_q95,ratio_vs_null,excess_per_100,p_value,n_perm
+discrimination,all_5,15,0.0,0.0,0.0,,0.0,1.0,10000.0
+discrimination,at_least_3,15,0.0,0.0,0.0,,0.0,1.0,10000.0
+discrimination,all_5_closed_form,15,0.0,0.0,,,,,
+injection,all_5,150,0.0,0.0,0.0,,0.0,1.0,10000.0
+injection,at_least_3,150,0.16,0.05251800000000001,0.08,3.0465745077878057,10.748199999999999,9.999000099990002e-05,10000.0
+injection,all_5_closed_form,150,0.0,0.0,,,,,

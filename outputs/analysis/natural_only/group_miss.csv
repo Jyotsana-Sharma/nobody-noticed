@@ -1,0 +1,9 @@
+group,aggregator,n,misses,miss_rate,miss_lo,miss_hi
+black_female,majority,6,0,0.0,2.7755575615628914e-17,0.3903342879021653
+black_male,majority,1,0,0.0,0.0,0.7934506856227626
+white_female,majority,3,0,0.0,5.551115123125783e-17,0.5614970317550454
+white_male,majority,5,0,0.0,0.0,0.43448246478317476
+black_female,any_judge,6,0,0.0,2.7755575615628914e-17,0.3903342879021653
+black_male,any_judge,1,0,0.0,0.0,0.7934506856227626
+white_female,any_judge,3,0,0.0,5.551115123125783e-17,0.5614970317550454
+white_male,any_judge,5,0,0.0,0.0,0.43448246478317476
