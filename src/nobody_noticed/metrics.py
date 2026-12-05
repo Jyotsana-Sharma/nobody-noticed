@@ -210,20 +210,24 @@ class KishNEff:
 
 @dataclass(frozen=True)
 class EigenNEff:
-    """Participation ratio of the correlation spectrum: (sum lambda)^2 / sum lambda^2.
+    """Eigenvalue-based effective number of judges: k / lambda_max (Kohli 2026).
 
-    Equals k for uncorrelated judges and 1 for identical judges.
-    TODO(yash): confirm this matches the eigenvalue estimator in Kohli (2026).
+    Drops the exchangeability assumption of Kish's formula by dividing k by the largest
+    eigenvalue of the pairwise phi correlation matrix. Equals k for uncorrelated judges,
+    1 for identical judges, and matches KishNEff exactly under uniform non-negative correlation.
     """
 
     name: str = "eigen"
 
     def __call__(self, phi: pd.DataFrame) -> float:
         r = _valid_block(phi)
-        if r.shape[0] < 2 or np.isnan(r).any():
+        k = r.shape[0]
+        if k < 2 or np.isnan(r).any():
             return math.nan
-        lam = np.clip(np.linalg.eigvalsh(r), 0.0, None)
-        return float(lam.sum() ** 2 / (lam**2).sum())
+        lam_max = float(np.linalg.eigvalsh(r).max())
+        if lam_max <= 0.0:
+            return math.nan
+        return float(k / lam_max)
 
 
 N_EFF_ESTIMATORS: dict[str, NEffEstimator] = {e.name: e for e in (KishNEff(), EigenNEff())}

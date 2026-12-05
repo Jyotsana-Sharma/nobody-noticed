@@ -71,6 +71,20 @@ def test_n_eff_ignores_zero_variance_judge() -> None:
     assert KishNEff()(phi) == pytest.approx(4, abs=0.25)  # k counts only defined judges
 
 
+def test_eigen_n_eff_matches_kohli_formula() -> None:
+    # Under uniform correlation rho >= 0, lambda_max = 1 + (k - 1) * rho, so k / lambda_max == Kish.
+    rho = 0.4
+    k = 5
+    equicorr = pd.DataFrame(np.full((k, k), rho) + np.eye(k) * (1 - rho))
+    assert EigenNEff()(equicorr) == pytest.approx(KishNEff()(equicorr), abs=1e-12)
+    assert EigenNEff()(equicorr) == pytest.approx(k / (1 + (k - 1) * rho), abs=1e-12)
+
+    # Non-exchangeable block: 2 identical judges + 3 independent -> lambda_max = 2 -> n_eff = 2.5.
+    block = np.eye(k)
+    block[0, 1] = block[1, 0] = 1.0
+    assert EigenNEff()(pd.DataFrame(block)) == pytest.approx(2.5, abs=1e-12)
+
+
 def test_permutation_test_detects_correlation_only_when_present() -> None:
     rng = np.random.default_rng(2)
     indep = permutation_test(_latent_misses(0.0, 300, 5, rng), rng, at_least(5), n_perm=2000)
