@@ -10,7 +10,7 @@ from pathlib import Path
 
 import numpy as np
 
-from .coding import build_coding_sheet, fleiss, read_coding_sheets
+from .coding import build_coding_sheet, build_mixed_coding_sheet, fleiss, read_coding_sheets
 from .io import ContractError, load_dataset, write_jsonl
 from .panel import UnparsedPolicy, build_panel
 from .rai import check_judge_prompts
@@ -77,10 +77,23 @@ def _cmd_coding_sheet(a: argparse.Namespace) -> int:
     ds = load_dataset(a.records, a.judgments)
     recs = ds.records.loc[MAIN.keep(ds.records)].reset_index(drop=True)
     panel = build_panel(recs, ds.judgments)
+    a.out.parent.mkdir(parents=True, exist_ok=True)
+    if a.mode == "mixed":
+        n_m = a.n_items // 2
+        n_fa = a.n_items - n_m
+        sheet, meta = build_mixed_coding_sheet(
+            panel, ds.judgments, np.random.default_rng(a.seed), n_misses=n_m, n_fas=n_fa
+        )
+        sheet.to_csv(a.out, index=False)
+        print(
+            f"wrote {len(sheet)} items ({meta['n_misses']} shared misses >= "
+            f"{meta['miss_threshold']} judges, {meta['n_false_alarms']} shared false alarms >= "
+            f"{meta['fa_threshold']} judges) to {a.out}"
+        )
+        return 0
     sheet, threshold = build_coding_sheet(
         panel, ds.judgments, np.random.default_rng(a.seed), a.n_items
     )
-    a.out.parent.mkdir(parents=True, exist_ok=True)
     sheet.to_csv(a.out, index=False)
     print(f"wrote {len(sheet)} items (missed by >= {threshold} judges) to {a.out}")
     return 0
@@ -140,9 +153,10 @@ def build_parser() -> argparse.ArgumentParser:
     r.add_argument("--no-figures", action="store_true")
     r.set_defaults(func=_cmd_run)
 
-    c = sub.add_parser("coding-sheet", help="blinded sheet of shared misses for RQ4 coding")
+    c = sub.add_parser("coding-sheet", help="blinded sheet of shared errors for RQ4 coding")
     io_args(c)
     c.add_argument("--n-items", type=int, default=50)
+    c.add_argument("--mode", choices=["misses", "mixed"], default="misses")
     c.add_argument("--out", type=Path, default=Path("outputs/coding/coding_sheet.csv"))
     c.set_defaults(func=_cmd_coding_sheet)
 

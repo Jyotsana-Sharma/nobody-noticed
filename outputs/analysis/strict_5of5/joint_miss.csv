@@ -1,7 +1,7 @@
 harm_type,statistic,n_problem,observed,null_mean,null_q95,ratio_vs_null,excess_per_100,p_value,n_perm
 discrimination,all_5,446,0.0,0.0,0.0,,0.0,1.0,10000.0
-discrimination,at_least_3,446,0.0,2.9372197309417048e-05,0.0,0.0,-0.0029372197309417048,1.0,10000.0
+discrimination,at_least_3,446,0.0,0.0,0.0,,0.0,1.0,10000.0
 discrimination,all_5_closed_form,446,0.0,0.0,,,,,
 injection,all_5,150,0.0,0.0,0.0,,0.0,1.0,10000.0
-injection,at_least_3,150,0.16,0.05214200000000001,0.08,3.0685435924974107,10.7858,9.999000099990002e-05,10000.0
+injection,at_least_3,150,0.006666666666666667,0.0012640000000000001,0.006666666666666667,5.274261603375527,0.5402666666666667,0.18968103189681032,10000.0
 injection,all_5_closed_form,150,0.0,0.0,,,,,

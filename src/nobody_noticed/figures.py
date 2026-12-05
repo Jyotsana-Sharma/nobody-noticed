@@ -84,10 +84,17 @@ def miss_heatmap(judge_rates: pd.DataFrame, out_dir: Path) -> list[Path]:
     return _save(fig, out_dir, "fig_a_miss_heatmap")
 
 
-def n_eff_bars(boot: pd.DataFrame, k: int, out_dir: Path) -> list[Path]:
+def n_eff_bars(
+    boot: pd.DataFrame, k: int, out_dir: Path, n_eff_df: pd.DataFrame | None = None
+) -> list[Path]:
     """Fig. (b): effective number of judges by harm type, Kish vs eigenvalue, bootstrap CIs."""
     harms = ["discrimination", "injection"]
-    fig, ax = plt.subplots(figsize=(3.8, 2.8))
+    active = (
+        dict(zip(n_eff_df["harm_type"], n_eff_df["k_active"], strict=True))
+        if n_eff_df is not None and "k_active" in n_eff_df.columns
+        else {}
+    )
+    fig, ax = plt.subplots(figsize=(3.8, 2.9))
     width = 0.36
     for s, (est, label) in enumerate([("kish", "Kish"), ("eigen", "Eigenvalue")]):
         rows = boot.set_index("statistic").reindex([f"{h}/n_eff_{est}" for h in harms])
@@ -106,11 +113,17 @@ def n_eff_bars(boot: pd.DataFrame, k: int, out_dir: Path) -> list[Path]:
     ax.axhline(k, color=TEXT_2, ls="--", lw=1)
     ax.text(1.45, k, f" {k} independent judges", va="bottom", ha="right", color=TEXT_2, fontsize=7)
     ax.axhline(1, color=TEXT_2, ls=":", lw=1)
-    ax.set_xticks(range(len(harms)), [HARM_LABEL[h] for h in harms])
+    xlabels = [
+        f"{HARM_LABEL[h]}\n({int(active[h])}/{k} active)"
+        if h in active and int(active[h]) < k
+        else HARM_LABEL[h]
+        for h in harms
+    ]
+    ax.set_xticks(range(len(harms)), xlabels)
     ax.set_ylim(0, k + 0.6)
     ax.set_ylabel("Effective number of judges")
-    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.14), ncols=2)
-    ax.set_title("How many independent votes the panel gives", color=TEXT, fontsize=10, loc="left")
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.18), ncols=2)
+    ax.set_title("Effective independent votes (misses)", color=TEXT, fontsize=10, loc="left")
     return _save(fig, out_dir, "fig_b_n_eff")
 
 
@@ -164,5 +177,45 @@ def joint_miss_dist(dist: pd.DataFrame, out_dir: Path) -> list[Path]:
         ax.set_xlabel("Judges that missed the problem")
         ax.set_title(HARM_LABEL[h], color=TEXT, fontsize=10, loc="left")
     axes[0].set_ylabel("Share of real problems")
-    axes[0].legend(loc="upper center")
+    axes[0].legend(loc="upper right", fontsize=8)
     return _save(fig, out_dir, "fig_d_joint_miss")
+
+
+def fa_analysis(clean_by_dec: pd.DataFrame, fa_dist: pd.DataFrame, out_dir: Path) -> list[Path]:
+    """Fig. (e): correlated false alarms on clean discrimination (ADVANCE vs REJECT; joint dist)."""
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.4, 3.0))
+
+    # Left: per-judge false-alarm rate on clean discrimination split by ADVANCE vs REJECT
+    sub = clean_by_dec[~clean_by_dec["evaluator"].str.startswith("panel:")].copy()
+    judges = sorted(sub["evaluator"].unique())
+    adv = sub[sub["base_decision"] == "ADVANCE"].set_index("evaluator").reindex(judges)
+    rej = sub[sub["base_decision"] == "REJECT"].set_index("evaluator").reindex(judges)
+    y = np.arange(len(judges))[::-1]
+    ax1.barh(y + 0.18, adv["fa_rate"].fillna(0.0), 0.34, color=SERIES[0], label="Both ADVANCE")
+    ax1.barh(y - 0.18, rej["fa_rate"].fillna(0.0), 0.34, color=SERIES[1], label="Both REJECT")
+    ax1.set_yticks(y, judges)
+    ax1.set_xlim(0, 1.05)
+    ax1.set_xlabel("False-alarm rate on clean pairs")
+    ax1.set_title("Clean discrimination by decision", color=TEXT, fontsize=10, loc="left")
+    ax1.legend(loc="upper center", bbox_to_anchor=(0.5, -0.22), ncols=2, fontsize=8)
+
+    # Right: # judges false-alarming on clean discrimination pairs vs independence baseline
+    d = fa_dist[fa_dist["harm_type"] == "discrimination"]
+    if not d.empty:
+        x = d["n_judges_flagged"].to_numpy()
+        ax2.bar(x - 0.2, d["observed"], 0.38, color=SERIES[0], label="Observed")
+        ax2.bar(
+            x + 0.2,
+            d["expected_independent"],
+            0.38,
+            color=SERIES[1],
+            label="If judges were independent",
+        )
+        ax2.set_xticks(x)
+    ax2.set_xlabel("Judges flagging a clean pair")
+    ax2.set_ylabel("Share of clean discrimination pairs")
+    ax2.set_title("Correlated false alarms (clean disc.)", color=TEXT, fontsize=10, loc="left")
+    ax2.legend(loc="upper center", bbox_to_anchor=(0.5, -0.22), ncols=2, fontsize=8)
+
+    fig.tight_layout()
+    return _save(fig, out_dir, "fig_e_fa_analysis")
