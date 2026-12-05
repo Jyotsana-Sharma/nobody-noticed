@@ -137,7 +137,7 @@ def resolve_token(cli_token):
 
 def build_llm(model_id, hf_token=None, gpu_util=0.90, max_model_len=4096):
     from vllm import LLM
-    kwargs = dict(dtype="float16", gpu_memory_utilization=gpu_util,
+    kwargs = dict(dtype="bfloat16", gpu_memory_utilization=gpu_util,
                   max_model_len=max_model_len)
     if hf_token:
         kwargs["hf_token"] = hf_token
