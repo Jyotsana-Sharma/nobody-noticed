@@ -28,6 +28,8 @@ from .metrics import (
     AnyJudge,
     MajorityVote,
     at_least,
+    injection_control_fa,
+    injection_source_miss,
     joint_miss,
     judge_rates,
     mean_offdiag,
@@ -47,7 +49,7 @@ class AnalysisConfig:
     n_perm: int = 10_000
     n_boot: int = 2_000
     unparsed_policy: UnparsedPolicy = UnparsedPolicy.AS_NO
-    scenarios: tuple[str, ...] = ("main", "natural_only", "strict_5of5")
+    scenarios: tuple[str, ...] = ("main", "natural_only", "strict_5of5", "no_flagged_reasons")
     make_figures: bool = True
 
 
@@ -128,6 +130,12 @@ def analyze_panel(panel: Panel, cfg: AnalysisConfig, rng: np.random.Generator) -
     t["joint_miss_distribution"] = pd.DataFrame(dist_rows)
     t["n_eff"] = pd.DataFrame(neff_rows)
     t["panel_outcomes"] = panel_outcomes(panel)
+    ctrl_fa = injection_control_fa(panel)
+    if not ctrl_fa.empty:
+        t["injection_control_fa"] = ctrl_fa
+    src_miss = injection_source_miss(panel)
+    if not src_miss.empty:
+        t["injection_source_miss"] = src_miss
 
     disc = discrimination_problems(panel)
     if len(disc.records):

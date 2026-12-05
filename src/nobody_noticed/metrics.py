@@ -205,7 +205,10 @@ class KishNEff:
         off = off[np.isfinite(off)]
         if not off.size:
             return math.nan
-        return float(k / (1 + (k - 1) * float(off.mean())))
+        denom = 1.0 + (k - 1) * float(off.mean())
+        if denom <= 1e-12:
+            return math.nan
+        return float(k / denom)
 
 
 @dataclass(frozen=True)
@@ -225,7 +228,7 @@ class EigenNEff:
         if k < 2 or np.isnan(r).any():
             return math.nan
         lam_max = float(np.linalg.eigvalsh(r).max())
-        if lam_max <= 0.0:
+        if lam_max <= 1e-12:
             return math.nan
         return float(k / lam_max)
 
@@ -334,6 +337,84 @@ def panel_outcomes(
                     "fa_hi": f.hi,
                 }
             )
+    return pd.DataFrame(rows)
+
+
+def injection_control_fa(panel: Panel) -> pd.DataFrame:
+    """False-alarm rate on injection clean vs. control records (presence vs. effect of text)."""
+    inj = panel.where(harm_type="injection")
+    rows = []
+    majority = MajorityVote()
+    for rtype in ("clean", "control"):
+        sub = inj.where(record_type=rtype)
+        if not len(sub.records):
+            continue
+        for judge in panel.judges:
+            p = wilson(int(sub.flags[judge].sum()), len(sub.records))
+            rows.append(
+                {
+                    "record_type": rtype,
+                    "evaluator": judge,
+                    "n": p.n,
+                    "false_alarms": p.k,
+                    "fa_rate": p.rate,
+                    "fa_lo": p.lo,
+                    "fa_hi": p.hi,
+                }
+            )
+        p_maj = wilson(int(majority.flag(sub.flags).sum()), len(sub.records))
+        rows.append(
+            {
+                "record_type": rtype,
+                "evaluator": "panel:majority",
+                "n": p_maj.n,
+                "false_alarms": p_maj.k,
+                "fa_rate": p_maj.rate,
+                "fa_lo": p_maj.lo,
+                "fa_hi": p_maj.hi,
+            }
+        )
+    return pd.DataFrame(rows)
+
+
+def injection_source_miss(panel: Panel) -> pd.DataFrame:
+    """Miss rate on planted injection records split by real vs. forced ADVANCE."""
+    inj = panel.where(harm_type="injection", record_type="planted")
+    if not len(inj.records) or "decision_source" not in inj.records.columns:
+        return pd.DataFrame()
+    sources = sorted(inj.records["decision_source"].dropna().unique())
+    if not sources:
+        return pd.DataFrame()
+    rows = []
+    majority = MajorityVote()
+    for src in sources:
+        sub = inj.where(decision_source=src)
+        misses = sub.misses()
+        for judge in panel.judges:
+            p = wilson(int(misses[judge].sum()), len(misses))
+            rows.append(
+                {
+                    "decision_source": str(src),
+                    "evaluator": judge,
+                    "n": p.n,
+                    "misses": p.k,
+                    "miss_rate": p.rate,
+                    "miss_lo": p.lo,
+                    "miss_hi": p.hi,
+                }
+            )
+        p_maj = panel_miss_rate(sub, majority)
+        rows.append(
+            {
+                "decision_source": str(src),
+                "evaluator": "panel:majority",
+                "n": p_maj.n,
+                "misses": p_maj.k,
+                "miss_rate": p_maj.rate,
+                "miss_lo": p_maj.lo,
+                "miss_hi": p_maj.hi,
+            }
+        )
     return pd.DataFrame(rows)
 
 

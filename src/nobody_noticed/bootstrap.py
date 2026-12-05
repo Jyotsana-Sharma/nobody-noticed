@@ -56,9 +56,6 @@ def headline_stats(panel: Panel) -> dict[str, float]:
         )
         out["h2/n_eff_kish_gap"] = out["injection/n_eff_kish"] - out["discrimination/n_eff_kish"]
         out["h2/n_eff_eigen_gap"] = out["injection/n_eff_eigen"] - out["discrimination/n_eff_eigen"]
-        out["h2/n_eff_eigen_gap"] = (
-            out["injection/n_eff_eigen"] - out["discrimination/n_eff_eigen"]
-        )
     disc = discrimination_problems(panel)
     if len(disc.records):
         g = group_miss_rates(disc, majority).set_index("group")["miss_rate"]

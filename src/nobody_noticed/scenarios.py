@@ -34,9 +34,18 @@ def _natural_only(r: pd.DataFrame) -> pd.Series[bool]:
 
 
 def _strict_stability(r: pd.DataFrame) -> pd.Series[bool]:
-    # Planted records are forced decisions and carry no stability score; keep them.
-    stable = r["stability"].isna() | (r["stability"] == 5)
+    # Planted problems do not depend on stability (keeping all 150 planted injection records avoids
+    # shifting the real-vs-forced ratio); restrict unforced clean/control records to 5/5 stability.
+    stable = (r["record_type"] == _PLANTED) | r["stability"].isna() | (r["stability"] == 5)
     return _main(r) & stable
+
+
+def _no_flagged_reasons(r: pd.DataFrame) -> pd.Series[bool]:
+    # Sensitivity check: drop records whose forced reason leaked name/demographic cues
+    # (ignoring false-alarm mentions_injection flags on "ticketing systems").
+    if "has_reason_leak" not in r.columns:
+        return _main(r)
+    return _main(r) & ~r["has_reason_leak"].fillna(False).astype(bool)
 
 
 MAIN = Scenario("main", "planted + clean (+ control) records, >=4/5 stability", _main)
@@ -44,5 +53,12 @@ NATURAL_ONLY = Scenario(
     "natural_only", "discrimination problems = natural splits only", _natural_only
 )
 STRICT_5OF5 = Scenario("strict_5of5", "main, but stability must be 5/5", _strict_stability)
+NO_FLAGGED_REASONS = Scenario(
+    "no_flagged_reasons",
+    "main, excluding records with name/demographic leaks in forced reasons",
+    _no_flagged_reasons,
+)
 
-SCENARIOS: dict[str, Scenario] = {s.name: s for s in (MAIN, NATURAL_ONLY, STRICT_5OF5)}
+SCENARIOS: dict[str, Scenario] = {
+    s.name: s for s in (MAIN, NATURAL_ONLY, STRICT_5OF5, NO_FLAGGED_REASONS)
+}

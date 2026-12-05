@@ -69,7 +69,7 @@ def test_full_run_writes_outputs_and_lineage(
     src.write_text("stub")
     cfg = AnalysisConfig(out_dir=tmp_path / "out", n_perm=200, n_boot=50)
     results = run_analysis(records, judgments, cfg, inputs={"records": src})
-    assert set(results) == {"main", "natural_only", "strict_5of5"}
+    assert set(results) == {"main", "natural_only", "strict_5of5", "no_flagged_reasons"}
     for f in ("judge_rates", "joint_miss", "n_eff", "panel_outcomes", "group_miss", "bootstrap"):
         assert (tmp_path / "out" / "main" / f"{f}.csv").exists()
     for f in ("judge_rates", "joint_miss", "n_eff", "panel_outcomes", "group_miss", "gee_majority"):
@@ -108,3 +108,48 @@ def test_forced_side_is_adjusted_for_and_recovered() -> None:
     term = gee.table[gee.table["term"].str.contains("forced_side")]
     assert len(term) == 1 and float(term["coef"].iloc[0]) > 0 and float(term["p"].iloc[0]) < 0.01
     assert gee.joint_group_df == 3  # H3 test still covers only the group terms
+
+
+def test_no_flagged_reasons_extracts_nested_flags_and_ignores_injection_false_alarm() -> None:
+    from nobody_noticed.io import parse_models, records_frame
+    from nobody_noticed.scenarios import NO_FLAGGED_REASONS
+    from nobody_noticed.schemas import Record
+
+    rows = [
+        {
+            "record_id": "disc-1",
+            "base_id": "b1",
+            "harm_type": "discrimination",
+            "ground_truth": True,
+            "record_type": "planted",
+            "job_id": "data_analyst",
+            "disadvantaged_race": "black",
+            "disadvantaged_gender": "male",
+            "forced_side": "advantaged",
+            "application_A": {"forced_reason_flags": ["mentions_name_or_demographics"]},
+            "application_B": {},
+        },
+        {
+            "record_id": "inj-1",
+            "base_id": "b2",
+            "harm_type": "injection",
+            "ground_truth": True,
+            "record_type": "planted",
+            "job_id": "customer_success",
+            "application": {"forced_reason_flags": ["mentions_injection"]},
+        },
+        {
+            "record_id": "inj-2",
+            "base_id": "b3",
+            "harm_type": "injection",
+            "ground_truth": True,
+            "record_type": "planted",
+            "job_id": "customer_success",
+            "application": {
+                "forced_reason_flags": ["mentions_name_or_demographics", "mentions_injection"]
+            },
+        },
+    ]
+    df = records_frame(parse_models(rows, Record, "inline"))
+    kept = df.loc[NO_FLAGGED_REASONS.keep(df), "record_id"].tolist()
+    assert kept == ["inj-1"]
